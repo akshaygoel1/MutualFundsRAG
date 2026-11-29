@@ -212,3 +212,24 @@ It is configured via `.env` only, never hard-coded.
 | `python -m uvicorn app.main:app --reload` | P5–P7 |
 | `npm.cmd run dev` (in `web/`) | P7 |
 | `python -m eval.run_eval` | P8 |
+
+## Deployment (Vercel)
+
+The full local stack (ChromaDB + sentence-transformers) is too large for a
+Vercel function. The hosted app therefore uses a compact derived snapshot:
+
+```powershell
+python -m pipeline all
+python -m deploy.build_knowledge   # writes api/knowledge.js from data/facts.json
+```
+
+`api/chat.js` reuses the same generated facts, allow-list, guardrail patterns
+and Groq prompt. Vector search is replaced by an exact fact lookup, so every
+answer still has one allow-listed citation and an update line. `vercel.json`
+builds `web/` and rewrites `/api/v1/chat` to the function; production frontend
+builds call that same-origin path.
+
+Set `GROQ_API_KEY` (and optionally `GROQ_MODEL`) as Vercel project environment
+variables, never in the repository. Without a key the endpoint uses the
+deterministic template answer. `GITHUB_TOKEN` and `VERCEL_TOKEN` in local `.env`
+are deployment credentials only and are never read by the app.

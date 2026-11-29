@@ -1,4 +1,12 @@
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8000'
+const configuredBase = import.meta.env.VITE_API_BASE
+// Local dev talks to FastAPI on :8000; production builds (including Vercel)
+// use the same-origin /api/v1/chat rewrite so no public backend URL is needed.
+const API_BASE =
+  configuredBase === undefined || configuredBase === null
+    ? import.meta.env.PROD
+      ? ''
+      : 'http://127.0.0.1:8000'
+    : configuredBase
 
 const SAFE_ERROR = 'The fact service is unavailable. Please try again.'
 
