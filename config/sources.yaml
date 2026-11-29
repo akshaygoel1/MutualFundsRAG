@@ -1,0 +1,35 @@
+# Single source of truth for the corpus. DO NOT add URLs: exactly 5 are allowed.
+# See PRD §6 and architecture §6.3.
+sources:
+  - slug: hdfc-amc-overview
+    role: amc_overview
+    scheme_name: HDFC Mutual Fund
+    url: https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+  - slug: hdfc-large-cap
+    role: large_cap
+    scheme_name: HDFC Large Cap Fund - Direct Growth
+    url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+  - slug: hdfc-flexi-cap
+    role: flexi_cap
+    scheme_name: HDFC Flexi Cap Fund - Direct Plan Growth
+    url: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+  - slug: hdfc-elss
+    role: elss
+    scheme_name: HDFC ELSS Tax Saver Fund - Direct Plan Growth
+    url: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+  - slug: hdfc-mid-cap
+    role: mid_cap
+    scheme_name: HDFC Mid Cap Fund - Direct Growth
+    url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+
+allowed_hosts: [groww.in]
+
+fact_types:
+  - expense_ratio
+  - exit_load
+  - min_sip
+  - lock_in
+  - riskometer
+  - benchmark
+  - aum
+  - fund_manager

@@ -1,0 +1,126 @@
+"""P1 tests: allow-list enforcement, extraction, gaps, snapshot writes."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from config.settings import CorpusViolation, SourceSpec, get_settings
+from pipeline import stage1_load
+from pipeline.artifacts import RawPage
+
+FIXTURES = Path(__file__).parent / "fixtures"
+SCHEME_HTML = (FIXTURES / "hdfc_scheme.html").read_text(encoding="utf-8")
+AMC_HTML = (FIXTURES / "amc_overview.html").read_text(encoding="utf-8")
+
+ELSS = SourceSpec(
+    slug="hdfc-elss",
+    role="elss",
+    scheme_name="HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+    url="https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+)
+
+
+def test_fetch_rejects_url_outside_allowlist_without_network(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def forbidden_request(*args: object, **kwargs: object) -> None:
+        raise AssertionError("no HTTP request may be made for a disallowed URL")
+
+    monkeypatch.setattr(stage1_load.httpx, "get", forbidden_request)
+
+    with pytest.raises(CorpusViolation, match="not in the 5-page allow-list"):
+        stage1_load.fetch("https://example.com/mutual-funds/hdfc-elss", get_settings())
+
+
+def test_extraction_produces_labeled_facts_from_fixture() -> None:
+    page = stage1_load.extract(SCHEME_HTML, ELSS, crawled_at="2026-11-29T10:12:00+00:00")
+
+    assert page.facts["expense_ratio"] == "1.05%"
+    assert page.facts["exit_load"] == "Nil"
+    assert page.facts["min_sip"] == "₹500 per month"
+    assert page.facts["lock_in"] == "3 years"
+    assert page.facts["riskometer"] == "Very High"
+    assert page.facts["benchmark"] == "Nifty 500 TRI"
+    assert page.render_mode == "static"
+    assert page.title.startswith("HDFC ELSS Tax Saver")
+    assert page.url == ELSS.url
+
+
+def test_disclaimer_is_moved_out_of_answer_blocks() -> None:
+    page = stage1_load.extract(SCHEME_HTML, ELSS)
+    block_text = " ".join(block["text"] for block in page.blocks)
+
+    assert "subject to market risks" not in block_text.lower()
+    assert "subject to market risks" in page.disclaimer_text.lower()
+    assert "Another Fund Direct Growth" not in block_text  # similar-fund section dropped
+
+
+def test_missing_facts_record_gaps_and_flag_render_mode() -> None:
+    source = SourceSpec(
+        slug="hdfc-large-cap",
+        role="large_cap",
+        scheme_name="HDFC Large Cap Fund - Direct Growth",
+        url="https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    )
+    page = stage1_load.extract(AMC_HTML, source)
+
+    assert page.facts == {}
+    assert len(page.extraction_gaps) == len(stage1_load.FACT_RULES)
+    assert page.render_mode == "static_incomplete"
+
+
+def test_amc_overview_has_no_expected_fact_gaps() -> None:
+    source = SourceSpec(
+        slug="hdfc-amc-overview",
+        role="amc_overview",
+        scheme_name="HDFC Mutual Fund",
+        url="https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+    )
+    page = stage1_load.extract(AMC_HTML, source)
+
+    assert page.facts == {}
+    assert page.extraction_gaps == []
+    assert any("download" in block["text"].lower() for block in page.blocks)
+
+
+def test_run_writes_exactly_five_snapshots_without_following_links(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = get_settings()
+    requested: list[str] = []
+
+    def fake_fetch(url: str, current_settings: object = None) -> str:
+        requested.append(url)
+        return AMC_HTML if url.endswith("/amc/hdfc-mutual-funds") else SCHEME_HTML
+
+    monkeypatch.setattr(stage1_load, "fetch", fake_fetch)
+
+    snapshots = stage1_load.run(settings=settings, raw_dir=tmp_path)
+    files = sorted(path.name for path in tmp_path.glob("*.json"))
+
+    assert len(snapshots) == 5
+    assert len(files) == 5
+    assert requested == list(settings.allowed_urls)
+    assert "sixth-url" not in " ".join(files)
+
+    for path in tmp_path.glob("*.json"):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        RawPage.model_validate(payload)
+        assert payload["crawled_at"]
+        assert payload["blocks"]
+
+
+def test_redirect_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    class FakeResponse:
+        status_code = 302
+        is_redirect = True
+        headers = {"location": "https://other.example.com/page"}
+
+    monkeypatch.setattr(stage1_load, "robots_disallows", lambda url: False)
+    monkeypatch.setattr(stage1_load.httpx, "get", lambda *a, **k: FakeResponse())
+
+    with pytest.raises(stage1_load.FetchError, match="redirect"):
+        stage1_load.fetch(get_settings().allowed_urls[0], get_settings())

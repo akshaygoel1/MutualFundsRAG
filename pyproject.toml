@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groww-mf-faq"
+version = "0.1.0"
+description = "Facts-only FAQ assistant for HDFC Mutual Fund schemes on Groww"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "httpx>=0.28",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "python-dotenv>=1.0",
+  "pyyaml>=6.0",
+  "beautifulsoup4>=4.12",
+  "lxml>=5.3",
+]
+
+[project.optional-dependencies]
+# Installed at their implementation phase, not in P0.
+embeddings = ["sentence-transformers>=3.4", "chromadb>=0.6", "numpy>=2.0"]
+llm = ["groq>=0.13"]
+dev = ["pytest>=8.3"]
+
+[tool.setuptools.packages.find]
+include = ["config*", "pipeline*", "app*", "eval*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
