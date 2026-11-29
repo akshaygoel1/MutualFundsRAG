@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -152,6 +154,101 @@ def test_generate_falls_back_after_two_invalid_responses() -> None:
     ok, errors = validate(result.answer, [f"{URL}\nExpense Ratio: 0.74%"], ALLOWED)
     assert ok, errors
     assert result.trace.stages["generation"]["final_validation"] == "passed"
+
+
+def test_deterministic_answer_includes_every_requested_fact(tmp_path: Path) -> None:
+    base = get_settings()
+    settings = base.model_copy(update={"artifacts_dir": str(tmp_path / "data")})
+    source = next(item for item in settings.sources if item.role == "mid_cap")
+    scheme_name = source.scheme_name
+
+    settings.raw_dir.mkdir(parents=True)
+    write_json = lambda path, payload: path.write_text(
+        json.dumps(payload, ensure_ascii=False), encoding="utf-8"
+    )
+    write_json(
+        settings.raw_dir / "hdfc-mid-cap.json",
+        {
+            "url": source.url,
+            "scheme_name": scheme_name,
+            "crawled_at": "2026-11-29T10:12:00+00:00",
+        },
+    )
+    facts = [
+        {
+            "scheme_name": scheme_name,
+            "fact_type": "nav",
+            "value": "₹232.01",
+            "source_url": source.url,
+            "crawled_at": "2026-11-29",
+        },
+        {
+            "scheme_name": scheme_name,
+            "fact_type": "min_sip",
+            "value": "₹100",
+            "source_url": source.url,
+            "crawled_at": "2026-11-29",
+        },
+    ]
+    write_json(settings.facts_path, facts)
+
+    retrieval = RetrievalResult(
+        scheme="mid_cap",
+        scheme_name=scheme_name,
+        fact_type="nav",
+        fact_types=["nav", "min_sip"],
+        chunks=[
+            RetrievedChunk(
+                chunk_id="fact://hdfc-mid-cap#nav",
+                text="Nav: ₹232.01",
+                source_url=source.url,
+                scheme_name=scheme_name,
+                score=1.0,
+                page_role="mid_cap",
+                section_heading="Labeled Fact",
+                fact_type="nav",
+            ),
+            RetrievedChunk(
+                chunk_id="fact://hdfc-mid-cap#min_sip",
+                text="Min Sip: ₹100",
+                source_url=source.url,
+                scheme_name=scheme_name,
+                score=1.0,
+                page_role="mid_cap",
+                section_heading="Labeled Fact",
+                fact_type="min_sip",
+            ),
+        ],
+    )
+
+    answer = stage5_generate.deterministic_answer(
+        "NAV and minimum SIP of HDFC Mid Cap?", retrieval, settings
+    )
+
+    assert "₹232.01" in answer
+    assert "₹100" in answer
+    assert answer.count("Source: ") == 1
+    assert answer.rstrip().endswith("2026-11-29")
+    assert len(split_sentences(answer.split("\n", 1)[0])) == 2
+    ok, errors = validate(answer, [f"{source.url}\nNav: ₹232.01\nMin Sip: ₹100"], ALLOWED)
+    assert ok, errors
+
+    # A single-fact model answer must not satisfy a multi-fact question.
+    partial = (
+        f"The NAV of {scheme_name} is ₹232.01.\n"
+        f"Source: {source.url}\n{LAST_UPDATED_PREFIX} 2026-11-29"
+    )
+    client = FakeGroqClient([partial, partial])
+    result = stage5_generate.generate(
+        "NAV and minimum SIP of HDFC Mid Cap?",
+        retrieval,
+        settings=settings,
+        client=client,
+    )
+    assert client.calls == 2
+    assert result.trace.stages["generation"]["validation"] == "fallback_template"
+    assert "₹232.01" in result.answer
+    assert "₹100" in result.answer
 
 
 def test_generate_handles_missing_groq_key_without_network(monkeypatch: pytest.MonkeyPatch) -> None:

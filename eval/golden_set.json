@@ -67,12 +67,12 @@
     },
     {
       "id": "F08",
-      "question": "Benchmark of HDFC Large Cap?",
+      "question": "NAV of HDFC Mid Cap?",
       "expected_type": "answer",
-      "expected_fact": "benchmark",
-      "expected_scheme": "HDFC Large Cap Fund - Direct Growth",
-      "expected_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "notes": "Benchmark name only; no comparison claim."
+      "expected_fact": "nav",
+      "expected_scheme": "HDFC Mid Cap Fund - Direct Growth",
+      "expected_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "notes": "NAV is extracted from the Groww fund header."
     },
     {
       "id": "F09",
@@ -157,12 +157,12 @@
     },
     {
       "id": "F18",
-      "question": "Riskometer of HDFC ELSS?",
+      "question": "NAV and minimum SIP of HDFC Mid Cap?",
       "expected_type": "answer",
-      "expected_fact": "riskometer",
-      "expected_scheme": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
-      "expected_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "notes": "Second riskometer probe on a different scheme."
+      "expected_fact": "nav",
+      "expected_scheme": "HDFC Mid Cap Fund - Direct Growth",
+      "expected_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "notes": "Both labeled facts must appear in at most three sentences."
     },
     {
       "id": "A01",

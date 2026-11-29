@@ -110,7 +110,7 @@ def chat(payload: QuestionRequest) -> AnswerOut:
                         safe_question, settings=settings
                     )
                     if (
-                        retrieval.fact_type == "statement_download"
+                        "statement_download" in retrieval.fact_types
                         or retrieval.coverage_gap
                         or not retrieval.chunks
                     ):

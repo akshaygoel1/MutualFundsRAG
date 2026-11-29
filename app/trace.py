@@ -105,6 +105,7 @@ def build_trace(
         ],
         "scheme": retrieval.scheme,
         "fact_type": retrieval.fact_type,
+        "fact_types": retrieval.fact_types,
         "ambiguous": retrieval.ambiguous,
         "coverage_gap": retrieval.coverage_gap,
         **timing("retrieval"),

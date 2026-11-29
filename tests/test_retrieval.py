@@ -78,6 +78,7 @@ def _seed_corpus(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Settings:
                 "crawled_at": "2026-11-29T10:12:00+00:00",
                 "facts": {
                     "expense_ratio": "0.75%",
+                    "nav": "₹232.01",
                     "exit_load": "Nil",
                     "min_sip": "₹500",
                     "lock_in": "3 years",
@@ -102,6 +103,16 @@ def test_parse_query_resolves_slots_and_ambiguity() -> None:
     elss = parse_query("ELSS lock-in period?")
     assert elss.scheme == "elss"
     assert elss.fact_type == "lock_in"
+
+    nav = parse_query("NAV of HDFC Mid Cap?")
+    assert nav.scheme == "mid_cap"
+    assert nav.fact_type == "nav"
+    assert nav.fact_types == ("nav",)
+
+    combined = parse_query("NAV and minimum SIP of HDFC Mid Cap?")
+    assert combined.scheme == "mid_cap"
+    assert combined.fact_type == "nav"  # primary slot stays stable
+    assert combined.fact_types == ("nav", "min_sip")
 
     ambiguous = parse_query("Compare large cap and mid cap exit load")
     assert ambiguous.ambiguous is True
@@ -134,6 +145,34 @@ def test_search_prepends_labeled_fact(
     assert result.chunks[0].chunk_id.startswith("fact://hdfc-flexi-cap#expense_ratio")
     assert result.chunks[0].text == "Expense Ratio: 0.75%"
     assert result.chunks[0].source_url == "https://groww.in/mutual-funds/flexi_cap"
+
+
+def test_search_prepends_nav_fact(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _seed_corpus(tmp_path, monkeypatch)
+
+    result = stage4_retrieve.search("NAV of HDFC Mid Cap?", settings=settings)
+
+    assert result.fact_types == ["nav"]
+    assert result.chunks[0].chunk_id.startswith("fact://hdfc-mid-cap#nav")
+    assert result.chunks[0].text == "Nav: ₹232.01"
+
+
+def test_search_prepends_all_requested_facts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _seed_corpus(tmp_path, monkeypatch)
+
+    result = stage4_retrieve.search(
+        "NAV and minimum SIP of HDFC Mid Cap?", settings=settings
+    )
+
+    assert result.fact_types == ["nav", "min_sip"]
+    hits = {chunk.fact_type: chunk for chunk in result.chunks if chunk.chunk_id.startswith("fact://")}
+    assert hits["nav"].text == "Nav: ₹232.01"
+    assert hits["min_sip"].text == "Min Sip: ₹500"
+    assert result.chunks[:2] == [hits["nav"], hits["min_sip"]]
 
 
 def test_recall_at_five_on_labeled_subset(

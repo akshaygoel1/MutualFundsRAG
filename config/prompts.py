@@ -17,6 +17,7 @@ GROUNDING_RULES = (
 SYSTEM_PROMPT = f"""You are a facts-only assistant for HDFC Mutual Fund schemes listed on Groww.
 {GROUNDING_RULES}
 A labeled fact in the context is authoritative: if a fact label and value appear there, state that value directly. Never say a fact is unavailable when a labeled fact with a value is present.
+When the context contains several labeled facts, report each requested value in its own short sentence; use at most three sentences in total.
 Output exactly this 3-line format and nothing else:
 <body sentence or sentences>
 Source: <one URL copied verbatim from the allowed list>
@@ -41,6 +42,7 @@ RETRY_INSTRUCTION = (
 
 FACT_TEMPLATES: dict[str, str] = {
     "expense_ratio": "The expense ratio of {scheme} is {value} as listed on Groww.",
+    "nav": "The NAV of {scheme} is {value} as listed on Groww.",
     "exit_load": "The exit load for {scheme} is {value} as listed on Groww.",
     "min_sip": "The minimum SIP for {scheme} is {value} as listed on Groww.",
     "lock_in": "{scheme} has a lock-in of {value} as listed on Groww.",
@@ -52,7 +54,7 @@ FACT_TEMPLATES: dict[str, str] = {
 
 GENERIC_FALLBACK = (
     "That fact is not available in the supplied Groww pages. "
-    "Please ask about expense ratio, exit load, minimum SIP, lock-in, riskometer, benchmark or fund size."
+    "Please ask about NAV, expense ratio, exit load, minimum SIP, lock-in, riskometer, benchmark or fund size."
 )
 
 # P6 safe-response bodies. Each is one sentence, has no digits and contains no

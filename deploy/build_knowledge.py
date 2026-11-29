@@ -53,6 +53,7 @@ def build() -> dict:
         "embeddingModel": settings.embedding_model,
         "embeddingDim": settings.embedding_dim,
         "groqModel": settings.groq_model,
+        "maxSentences": settings.max_answer_sentences,
         "sources": [source.model_dump() for source in corpus.sources],
         "allowedUrls": list(corpus.urls),
         "factTypes": corpus.fact_types,

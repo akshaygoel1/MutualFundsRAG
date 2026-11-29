@@ -8,6 +8,7 @@ template fallback. Every returned answer has exactly one allow-listed URL and a
 from __future__ import annotations
 
 import json
+import re
 import time
 from datetime import datetime, timezone
 from typing import Any
@@ -71,6 +72,27 @@ def _context_texts(retrieval: RetrievalResult) -> list[str]:
     return [f"{chunk.source_url}\n{chunk.text}" for chunk in retrieval.chunks]
 
 
+def missing_requested_facts(answer: str, retrieval: RetrievalResult) -> list[str]:
+    """Values from labeled fact hits that the generated answer failed to state."""
+    missing: list[str] = []
+    haystack = answer.replace(",", "")
+    lowered = haystack.lower()
+    for chunk in retrieval.chunks:
+        if not chunk.chunk_id.startswith("fact://") or ":" not in chunk.text:
+            continue
+        value = chunk.text.split(":", 1)[1].strip()
+        numbers = [
+            token.replace(",", "")
+            for token in re.findall(r"\d[\d,]*(?:\.\d+)?", value)
+        ]
+        if numbers:
+            if not all(number in haystack for number in numbers):
+                missing.append(value)
+        elif value.lower() not in lowered:
+            missing.append(value)
+    return missing
+
+
 def _fact_value(scheme_name: str, fact_type: str, settings: Settings) -> str | None:
     if not settings.facts_path.is_file():
         return None
@@ -80,32 +102,50 @@ def _fact_value(scheme_name: str, fact_type: str, settings: Settings) -> str | N
     return None
 
 
+def _fact_sentence(scheme: str, fact_type: str, value: str | None) -> str | None:
+    """One template sentence for a labeled fact; never guesses a value."""
+    if not scheme or not value:
+        return None
+    template = FACT_TEMPLATES.get(fact_type)
+    if not template:
+        return None
+
+    # facts.json keeps Groww's full label ("Exit load of 1% ..."); the template
+    # already says "exit load", so drop the duplicate prefix when speaking it.
+    if fact_type == "exit_load" and value.lower().startswith("exit load of "):
+        value = value[len("exit load of ") :]
+    return template.format(scheme=scheme, value=value)
+
+
 def deterministic_answer(
     question: str, retrieval: RetrievalResult, settings: Settings
 ) -> str:
     """Template built only from facts.json / retrieved text; always valid."""
-    chunk = fact_chunk(retrieval)
-    fact_type = retrieval.fact_type or (chunk.fact_type if chunk else None)
-    scheme = retrieval.scheme_name or (chunk.scheme_name if chunk else None)
-    value = _fact_value(scheme or "", fact_type or "", settings) if scheme and fact_type else None
+    chunks = [chunk for chunk in retrieval.chunks if chunk.chunk_id.startswith("fact://")]
+    fact_types = list(retrieval.fact_types)
+    for chunk in chunks:
+        if chunk.fact_type and chunk.fact_type not in fact_types:
+            fact_types.append(chunk.fact_type)
+    if not fact_types and retrieval.fact_type:
+        fact_types = [retrieval.fact_type]
 
-    if chunk is not None and not value:
-        value = chunk.text.split(":", 1)[-1].strip() if ":" in chunk.text else None
+    scheme = retrieval.scheme_name or (chunks[0].scheme_name if chunks else None)
+    sentences: list[str] = []
+    for fact_type in fact_types:
+        value = _fact_value(scheme or "", fact_type, settings) if scheme else None
+        if not value:
+            chunk = next((item for item in chunks if item.fact_type == fact_type), None)
+            if chunk is not None and ":" in chunk.text:
+                value = chunk.text.split(":", 1)[-1].strip()
+        sentence = _fact_sentence(scheme or "", fact_type, value)
+        if (
+            sentence
+            and sentence not in sentences
+            and len(sentences) < settings.max_answer_sentences
+        ):
+            sentences.append(sentence)
 
-    # facts.json keeps Groww's full label ("Exit load of 1% ..."); the template
-    # already says "exit load", so drop the duplicate prefix when speaking it.
-    if (
-        fact_type == "exit_load"
-        and value
-        and value.lower().startswith("exit load of ")
-    ):
-        value = value[len("exit load of ") :]
-
-    if value and fact_type in FACT_TEMPLATES and scheme:
-        body = FACT_TEMPLATES[fact_type].format(scheme=scheme, value=value)
-    else:
-        body = GENERIC_FALLBACK
-
+    body = " ".join(sentences) if sentences else GENERIC_FALLBACK
     citation = choose_citation(retrieval, settings)
     url = citation[0] if citation else next(iter(settings.allowed_urls))
     date = _crawled_at(url, settings)
@@ -183,13 +223,19 @@ def generate(
         ok, errors = validate(
             raw, context_texts, settings.allowed_urls, settings.max_answer_sentences
         )
-        if not ok:
+        missing = missing_requested_facts(raw, retrieval)
+        if missing:
+            errors = errors + [f"answer omitted labeled facts: {', '.join(missing)}"]
+        if not ok or missing:
             raw = active_client.generate_with_retry(SYSTEM_PROMPT, user, errors)
             attempts = 2
             ok, errors = validate(
                 raw, context_texts, settings.allowed_urls, settings.max_answer_sentences
             )
-        validation = "passed" if ok else "failed"
+            missing = missing_requested_facts(raw, retrieval)
+            if missing:
+                errors = errors + [f"answer omitted labeled facts: {', '.join(missing)}"]
+        validation = "passed" if ok and not missing else "failed"
     except (GroqGenerationError, ConfigurationError) as exc:
         raw = None
         errors = [str(exc)]

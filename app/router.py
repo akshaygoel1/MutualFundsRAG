@@ -12,6 +12,9 @@ class QueryPlan:
     fact_type: str | None
     ambiguous: bool = False
     candidates: list[str] = field(default_factory=list)
+    # All fact slots found in one question; ``fact_type`` stays the primary one
+    # for the existing artifact/trace contracts.
+    fact_types: tuple[str, ...] = ()
 
 
 SCHEME_NAMES: dict[str, str] = {
@@ -52,6 +55,7 @@ FACT_PATTERNS: dict[str, re.Pattern[str]] = {
     "expense_ratio": re.compile(
         r"\b(expense\s*ratio|ter|expense|fees?)\b", re.IGNORECASE
     ),
+    "nav": re.compile(r"\b(nav|net\s+asset\s+value)\b", re.IGNORECASE),
     "exit_load": re.compile(r"\b(exit\s*load|redemption\s*charge)\b", re.IGNORECASE),
     "min_sip": re.compile(
         r"\b(min(?:imum)?\s*(?:sip|investment)|sip\s*amount|sip\s*minimum)\b",
@@ -95,11 +99,18 @@ def _detect_schemes(question: str) -> list[tuple[str, str]]:
     ]
 
 
+def _detect_facts(question: str) -> list[str]:
+    """Return every requested fact slot, in the order defined by FACT_PATTERNS."""
+    return [
+        fact_type
+        for fact_type, pattern in FACT_PATTERNS.items()
+        if pattern.search(question)
+    ]
+
+
 def _detect_fact(question: str) -> str | None:
-    for fact_type, pattern in FACT_PATTERNS.items():
-        if pattern.search(question):
-            return fact_type
-    return None
+    facts = _detect_facts(question)
+    return facts[0] if facts else None
 
 
 def parse_query(question: str) -> QueryPlan:
@@ -110,12 +121,21 @@ def parse_query(question: str) -> QueryPlan:
         if scheme not in schemes:
             schemes.append(scheme)
 
+    facts = tuple(_detect_facts(question))
+    primary = facts[0] if facts else None
+
     if len(schemes) > 1:
         candidates = [SCHEME_NAMES[scheme] for scheme in schemes]
-        return QueryPlan(scheme=None, fact_type=_detect_fact(question),
-                         ambiguous=True, candidates=candidates)
+        return QueryPlan(
+            scheme=None,
+            fact_type=primary,
+            ambiguous=True,
+            candidates=candidates,
+            fact_types=facts,
+        )
 
     return QueryPlan(
         scheme=schemes[0] if schemes else None,
-        fact_type=_detect_fact(question),
+        fact_type=primary,
+        fact_types=facts,
     )

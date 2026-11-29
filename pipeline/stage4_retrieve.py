@@ -21,6 +21,7 @@ class RetrievalResult(BaseModel):
     scheme: str | None = None
     scheme_name: str | None = None
     fact_type: str | None = None
+    fact_types: list[str] = []
     ambiguous: bool = False
     candidates: list[str] = []
     chunks: list[RetrievedChunk] = []
@@ -151,10 +152,12 @@ def search(
         else QueryPlan(scheme=scheme, fact_type=fact_type)
     )
 
+    fact_types = list(plan.fact_types) or ([plan.fact_type] if plan.fact_type else [])
     result = RetrievalResult(
         scheme=plan.scheme,
         scheme_name=SCHEME_NAMES.get(plan.scheme) if plan.scheme else None,
         fact_type=plan.fact_type,
+        fact_types=fact_types,
         ambiguous=plan.ambiguous,
         candidates=plan.candidates,
         coverage_gap=False,
@@ -167,7 +170,10 @@ def search(
 
     collection = _collection(settings)
     query_vector = stage3_embed.embed_one(query, settings)
-    where = build_filter(plan.scheme, plan.fact_type, settings)
+    # A single fact slot can narrow the vector filter. With several fact slots,
+    # filter by scheme only and let the labeled-fact side-channel supply them.
+    filter_fact = fact_types[0] if len(fact_types) == 1 else None
+    where = build_filter(plan.scheme, filter_fact, settings)
     chunks = _query_collection(
         collection, query_vector, where, top_k, settings.similarity_threshold
     )
@@ -182,11 +188,13 @@ def search(
             settings.similarity_threshold,
         )
 
-    fact_hit = lookup_fact(plan.scheme, plan.fact_type, settings)
-    if fact_hit is not None and not any(
-        chunk.chunk_id == fact_hit.chunk_id for chunk in chunks
-    ):
-        chunks.insert(0, fact_hit)
+    fact_hits = [
+        hit
+        for hit in (lookup_fact(plan.scheme, fact_type, settings) for fact_type in fact_types)
+        if hit is not None
+    ]
+    seen_ids = {hit.chunk_id for hit in fact_hits}
+    chunks = fact_hits + [chunk for chunk in chunks if chunk.chunk_id not in seen_ids]
 
     result.chunks = chunks
     result.coverage_gap = len(chunks) < settings.min_chunks

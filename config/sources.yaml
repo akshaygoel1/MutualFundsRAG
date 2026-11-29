@@ -26,6 +26,7 @@ allowed_hosts: [groww.in]
 
 fact_types:
   - expense_ratio
+  - nav
   - exit_load
   - min_sip
   - lock_in

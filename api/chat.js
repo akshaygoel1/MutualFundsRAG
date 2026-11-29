@@ -45,7 +45,9 @@ function parseQuery(question) {
   for (const [alias, scheme] of Object.entries(K.aliases)) {
     if (new RegExp(`\\b${escapeRe(alias)}\\b`).test(lowered)) matches.push([alias, scheme])
   }
-  if (matches.length === 0) return { schemes: [], factType: detectFact(question) }
+  const facts = detectFacts(question)
+  const factType = facts[0] || null
+  if (matches.length === 0) return { schemes: [], factTypes: facts, factType }
 
   const longest = {}
   for (const [alias, scheme] of matches) {
@@ -55,14 +57,13 @@ function parseQuery(question) {
     .filter(([alias, scheme]) => alias.length === longest[scheme])
     .sort((left, right) => right[0].length - left[0].length)
   const schemes = [...new Set(chosen.map(([, scheme]) => scheme))]
-  return { schemes, factType: detectFact(question) }
+  return { schemes, factTypes: facts, factType }
 }
 
-function detectFact(question) {
-  for (const [factType, pattern] of Object.entries(FACT_RES)) {
-    if (pattern.test(question)) return factType
-  }
-  return null
+function detectFacts(question) {
+  return Object.entries(FACT_RES)
+    .filter(([, pattern]) => pattern.test(question))
+    .map(([factType]) => factType)
 }
 
 function makeAnswer({ type, body, source, trace }) {
@@ -95,14 +96,38 @@ function guardrailAnswer(requestId, type, body, reason) {
   })
 }
 
-function templateBody(schemeName, factType, value) {
-  let spoken = value
-  if (factType === 'exit_load' && /^exit load of /i.test(spoken)) {
-    spoken = spoken.slice('exit load of '.length)
+const factLabel = (factType) =>
+  factType.replaceAll('_', ' ').replace(/\b\w/g, (char) => char.toUpperCase())
+
+function buildContext(records, source, schemeName) {
+  return records
+    .map(
+      (record, index) =>
+        `[${index + 1}] Scheme: ${schemeName}\n` +
+        `URL: ${source.url}\n` +
+        `Crawl date: ${K.crawledAt}\n` +
+        `${factLabel(record.fact_type)}: ${record.value}`,
+    )
+    .join('\n\n')
+}
+
+function templateBody(schemeName, records) {
+  const sentences = []
+  for (const record of records) {
+    let spoken = record.value
+    if (record.fact_type === 'exit_load' && /^exit load of /i.test(spoken)) {
+      spoken = spoken.slice('exit load of '.length)
+    }
+    const template = K.factTemplates[record.fact_type]
+    if (!template || !schemeName) continue
+    const sentence = template
+      .replaceAll('{scheme}', schemeName)
+      .replaceAll('{value}', spoken)
+    if (!sentences.includes(sentence) && sentences.length < K.maxSentences) {
+      sentences.push(sentence)
+    }
   }
-  const template = K.factTemplates[factType]
-  if (!template || !schemeName) return K.genericFallback
-  return template.replaceAll('{scheme}', schemeName).replaceAll('{value}', spoken)
+  return sentences.length ? sentences.join(' ') : K.genericFallback
 }
 
 function parseAnswer(raw) {
@@ -127,7 +152,20 @@ function parseAnswer(raw) {
   return { body, citation, lastUpdated }
 }
 
-function validate(raw, context) {
+function missingFacts(raw, records) {
+  const haystack = raw.replaceAll(',', '').toLowerCase()
+  return records
+    .filter((record) => {
+      const numbers = record.value.match(/\d[\d,]*(?:\.\d+)?/g) || []
+      if (numbers.length) {
+        return !numbers.every((number) => haystack.includes(number.replaceAll(',', '')))
+      }
+      return !haystack.includes(record.value.trim().toLowerCase())
+    })
+    .map((record) => record.value)
+}
+
+function validate(raw, context, records = []) {
   const parsed = parseAnswer(raw)
   const errors = []
   const sentences = parsed.body.split(/(?<=[.!?])\s+/).filter(Boolean)
@@ -148,15 +186,17 @@ function validate(raw, context) {
   for (const number of parsed.body.match(NUMBER_RE) || []) {
     if (!context.includes(number)) errors.push(`the number '${number}' is not in the context`)
   }
+  for (const value of missingFacts(raw, records)) {
+    errors.push(`the answer omitted the fact '${value}'`)
+  }
   return { ...parsed, ok: errors.length === 0, errors }
 }
 
-async function askGroq(question, record, source, schemeName) {
+async function askGroq(question, records, source, schemeName) {
   const key = process.env.GROQ_API_KEY
   if (!key || !key.trim()) return null
   const model = process.env.GROQ_MODEL || K.groqModel
-  const label = record.fact_type.replaceAll('_', ' ').replace(/\b\w/g, (char) => char.toUpperCase())
-  const context = `[1] Scheme: ${schemeName}\nURL: ${source.url}\nCrawl date: ${K.crawledAt}\n${label}: ${record.value}`
+  const context = buildContext(records, source, schemeName)
   const user = K.userPromptTemplate
     .replace('{question}', question)
     .replace('{context}', context)
@@ -237,19 +277,24 @@ export default async function handler(req, res) {
   }
 
   const scheme = plan.schemes[0] || null
-  const factType = plan.factType
+  const factTypes = plan.factTypes
   const schemeName = scheme ? K.schemeNames[scheme] : null
   const source = scheme
     ? K.sources.find((item) => item.role === scheme) || amcSource
     : amcSource
 
   // [4] Coverage gate: the snapshot only holds the extracted five-page facts.
-  const record = schemeName && factType
-    ? K.facts.find(
-        (item) => item.scheme_name === schemeName && item.fact_type === factType,
-      )
-    : null
-  if (!record || factType === 'statement_download') {
+  const records = schemeName
+    ? factTypes
+        .map((factType) =>
+          K.facts.find(
+            (item) =>
+              item.scheme_name === schemeName && item.fact_type === factType,
+          ),
+        )
+        .filter(Boolean)
+    : []
+  if (records.length === 0 || factTypes.includes('statement_download')) {
     res.status(200).json(
       guardrailAnswer(requestId, 'coverage_gap', K.bodies.coverageGap, 'coverage_gap'),
     )
@@ -257,14 +302,14 @@ export default async function handler(req, res) {
   }
 
   // [5] Grounded generation: Groq when configured, deterministic template otherwise.
-  const factId = `${source.slug}#${factType}`
-  const context = `[1] Scheme: ${schemeName}\nURL: ${source.url}\nCrawl date: ${K.crawledAt}\n${factType.replaceAll('_', ' ')}: ${record.value}`
-  const raw = await askGroq(question, record, source, schemeName)
-  const result = raw ? validate(raw, context) : null
+  const factIds = records.map((record) => `fact://${source.slug}#${record.fact_type}`)
+  const context = buildContext(records, source, schemeName)
+  const raw = await askGroq(question, records, source, schemeName)
+  const result = raw ? validate(raw, context, records) : null
   const usedGroq = Boolean(result?.ok)
   const finalRaw = usedGroq
     ? raw
-    : `${templateBody(schemeName, factType, record.value)}\nSource: ${source.url}\n${K.lastUpdatedPrefix} ${K.crawledAt}`
+    : `${templateBody(schemeName, records)}\nSource: ${source.url}\n${K.lastUpdatedPrefix} ${K.crawledAt}`
   const finalBody = parseAnswer(finalRaw).body
 
   res.status(200).json(
@@ -276,13 +321,14 @@ export default async function handler(req, res) {
         request_id: requestId,
         stages: {
           loading: { snapshot: `${source.slug}.json`, crawled_at: K.crawledAt },
-          chunking: { chunk_ids: [`fact://${factId}`], chosen_chunk_id: `fact://${factId}` },
+          chunking: { chunk_ids: factIds, chosen_chunk_id: factIds[0] },
           embedding: { model: K.embeddingModel, dim: K.embeddingDim },
           retrieval: {
             k: 5,
-            hits: [{ id: `fact://${factId}`, score: 1 }],
+            hits: factIds.map((id) => ({ id, score: 1 })),
             scheme,
-            fact_type: factType,
+            fact_type: plan.factType,
+            fact_types: factTypes,
             ambiguous: false,
             coverage_gap: false,
           },

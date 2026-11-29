@@ -40,6 +40,7 @@ def test_real_corpus_has_exactly_five_allow_listed_urls() -> None:
     assert len(set(corpus.urls)) == EXPECTED_SOURCE_COUNT
     assert all(url.startswith("https://groww.in/") for url in corpus.urls)
     assert "expense_ratio" in corpus.fact_types
+    assert "nav" in corpus.fact_types
     assert "lock_in" in corpus.fact_types
 
 

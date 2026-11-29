@@ -50,6 +50,11 @@ FACT_RULES: list[tuple[str, re.Pattern[str], re.Pattern[str]]] = [
         re.compile(r"(\d+(?:\.\d+)?\s*%)"),
     ),
     (
+        "nav",
+        re.compile(r"\bNAV\b", re.IGNORECASE),
+        re.compile(r"(₹\s*\d[\d,]*(?:\.\d+)?)"),
+    ),
+    (
         "exit_load",
         re.compile(r"exit\s*load", re.IGNORECASE),
         re.compile(r"([^\n]{1,120})"),
@@ -91,6 +96,7 @@ FACT_RULES: list[tuple[str, re.Pattern[str], re.Pattern[str]]] = [
 
 LABEL_ALIASES: dict[str, tuple[str, ...]] = {
     "expense_ratio": ("expense ratio", "ter"),
+    "nav": ("nav", "latest nav", "nav as of"),
     "exit_load": ("exit load",),
     "min_sip": ("min for sip", "minimum sip", "min sip", "sip amount", "minimum investment"),
     "lock_in": ("lock in", "lock in period"),
@@ -218,6 +224,13 @@ def _clean_value(raw: str, fact_type: str) -> str:
     value = re.sub(r"^[\s:;\-–—|]+", "", value)
     value = re.sub(r"^(?:is|of|at)\s+", "", value, flags=re.IGNORECASE)
     value = value.rstrip(" .;,-–—|")
+    if fact_type == "nav":
+        # Groww prints "NAV: 27 Nov '26 ₹232.01"; keep only the rupee figure.
+        rupee = re.search(r"₹\s*(\d[\d,]*(?:\.\d+)?)", value)
+        if rupee:
+            return f"₹{rupee.group(1)}"
+        if re.fullmatch(r"\d[\d,]*(?:\.\d+)?", value):
+            return f"₹{value}"
     if fact_type == "lock_in":
         match = re.search(r"\d+\s*(?:years?|months?)", value, re.IGNORECASE)
         if match:
@@ -268,6 +281,8 @@ def _valid_value(fact_type: str, value: str) -> bool:
     lowered = value.lower()
     if fact_type == "expense_ratio":
         return bool(re.fullmatch(r"\d+(?:\.\d+)?\s*%", value))
+    if fact_type == "nav":
+        return bool(re.fullmatch(r"₹\d[\d,]*(?:\.\d+)?", value))
     if fact_type == "min_sip":
         return bool(re.search(r"[₹\d]", value)) and len(value) < 80
     if fact_type == "exit_load":
@@ -301,10 +316,13 @@ def _dom_facts(root: Any, role: str) -> dict[str, str]:
         if not direct or len(direct) > 80:
             continue
         normalised = _normalise_label(direct)
+        # Word boundaries prevent "nav" from matching "Navneet" in holdings.
         matched = [
             fact_type
             for fact_type, aliases in LABEL_ALIASES.items()
-            if any(alias in normalised for alias in aliases)
+            if any(
+                re.search(rf"\b{re.escape(alias)}\b", normalised) for alias in aliases
+            )
         ]
         if not matched:
             continue
