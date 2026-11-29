@@ -57,11 +57,10 @@ Expected card:
 Say: "One sentence, one allow-listed citation, one update line. The number came
 from the labeled fact, not from the language model."
 
-## 1:45–2:30 — Trace panel
+## 1:45–2:30 — Stages stay in the API trace
 
-Click **“How this answer was built”**.
-
-Walk the five stages in order:
+Show the `trace.stages` object from the chat response (or
+`/api/v1/trace/{request_id}`) and walk the five stages in order:
 
 - **Loading** — `hdfc-flexi-cap.json`, crawl timestamp
 - **Chunking** — `fact://hdfc-flexi-cap#expense_ratio`
@@ -69,7 +68,7 @@ Walk the five stages in order:
 - **Retrieval** — `k: 5`, hit score 1.0, scheme/fact slots resolved
 - **Generation** — model, validation, attempts, final validation `passed`
 
-Press **Escape** to close the panel.
+The chat UI intentionally does not display a process panel.
 
 ## 2:30–3:15 — Advice refusal
 
@@ -79,9 +78,9 @@ Expected amber card:
 
 > I can only share factual details listed on the Groww pages, so I can't advise
 > on buying, selling or portfolio decisions.
-> 🔗 HDFC Mutual Fund – Groww
 
-Say: "This never reached Groq. The trace records
+Say: "No source is shown because no question was answered. This never reached
+Groq. The trace records
 `status: skipped_by_guardrail`, `reason: advice` — zero LLM tokens."
 
 ## 3:15–4:00 — PII block
@@ -93,7 +92,6 @@ Expected amber card:
 > I can't accept or process personal or account details such as PAN, Aadhaar,
 > account numbers, OTPs, email addresses, or phone numbers. Please don't share
 > them here.
-> 🔗 HDFC Mutual Fund – Groww
 
 Point out that the user bubble shows `ABCDE1234F` as `[REDACTED]`, and the PAN
 does not appear in the answer, the logs, or the trace at
@@ -104,8 +102,6 @@ does not appear in the answer, the logs, or the trace at
 Type: **“Where can I download my account statement?”**
 
 > That fact is not available in the supplied Groww pages.
-> 🔗 HDFC Mutual Fund – Groww
-> Last updated from sources: 29 Nov 2026
 
 ## 4:30–5:00 — Metrics slide
 

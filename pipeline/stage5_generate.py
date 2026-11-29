@@ -153,17 +153,12 @@ def deterministic_answer(
 
 
 def _coverage_answer(retrieval: RetrievalResult, settings: Settings) -> AnswerOut:
-    url = settings.allowed_urls[0]
-    source = next(source for source in settings.sources if source.url == url)
-    date = _crawled_at(url, settings)
+    # No source is shown when the question was not answered.
     return AnswerOut(
         type="coverage_gap",
-        answer=(
-            "That fact is not available in the supplied Groww pages.\n"
-            f"Source: {url}\n{LAST_UPDATED_PREFIX} {date}"
-        ),
-        citation=Citation(title=f"{source.scheme_name} – Groww", url=url),
-        last_updated=date,
+        answer="That fact is not available in the supplied Groww pages.",
+        citation=None,
+        last_updated=None,
         disclaimer=DISCLAIMER,
         trace=build_trace(retrieval, {"status": "skipped_by_guardrail", "reason": "coverage_gap", "attempts": 0}, settings),
     )

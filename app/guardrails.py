@@ -8,7 +8,6 @@ retrieval, and every refusal is built locally with zero Groq calls.
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
 from typing import Literal
 
 from app.trace import build_trace
@@ -17,13 +16,12 @@ from config.prompts import (
     CLARIFY_BODY,
     COVERAGE_GAP_BODY,
     DISCLAIMER,
-    LAST_UPDATED_PREFIX,
     OUT_OF_SCOPE_REFUSAL,
     PERFORMANCE_REFUSAL,
     PII_BLOCK_MESSAGE,
 )
 from config.settings import Settings, get_settings
-from pipeline.artifacts import AnswerOut, Citation
+from pipeline.artifacts import AnswerOut
 from pipeline.stage4_retrieve import RetrievalResult
 
 Intent = Literal["factual", "advice_or_opinion", "performance", "out_of_scope"]
@@ -115,26 +113,6 @@ def classify(text: str) -> Intent:
     return "factual"
 
 
-def _amc_source(settings: Settings):
-    return next(
-        (source for source in settings.sources if source.role == "amc_overview"),
-        settings.sources[0],
-    )
-
-
-def _crawled_at(settings: Settings, slug: str) -> str:
-    snapshot = settings.raw_dir / f"{slug}.json"
-    if snapshot.is_file():
-        import json
-
-        try:
-            payload = json.loads(snapshot.read_text(encoding="utf-8"))
-            return str(payload.get("crawled_at", ""))[:10]
-        except (OSError, ValueError):
-            pass
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-
 def safe_answer(
     kind: SafeKind,
     settings: Settings | None = None,
@@ -143,21 +121,15 @@ def safe_answer(
     retrieval: RetrievalResult | None = None,
     reason: str | None = None,
 ) -> AnswerOut:
-    """Build a cited, zero-LLM response for any guardrail exit path."""
+    """Build a zero-LLM refusal with no source, since no question was answered."""
     settings = settings or get_settings()
-    source = _amc_source(settings)
-    url = source.url
-    date = _crawled_at(settings, source.slug)
 
     if kind == "clarify":
         names = ", ".join(candidates or []) or "the available HDFC schemes"
-        body = CLARIFY_BODY.format(candidates=names)
+        answer = CLARIFY_BODY.format(candidates=names)
     else:
-        body = BODY_BY_KIND[kind]
+        answer = BODY_BY_KIND[kind]
 
-    answer = (
-        f"{body}\nSource: {url}\n{LAST_UPDATED_PREFIX} {date}"
-    )
     trace = build_trace(
         retrieval,
         {},
@@ -168,8 +140,8 @@ def safe_answer(
     return AnswerOut(
         type=TYPE_BY_KIND[kind],  # type: ignore[arg-type]
         answer=answer,
-        citation=Citation(title=f"{source.scheme_name} – Groww", url=url),
-        last_updated=date,
+        citation=None,
+        last_updated=None,
         disclaimer=DISCLAIMER,
         trace=trace,
     )

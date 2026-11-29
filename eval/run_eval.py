@@ -102,16 +102,14 @@ async def evaluate(
         sentences = split_sentences(body_of(answer))
         actual_type = str(payload.get("type", ""))
         type_ok = actual_type == item["expected_type"]
-        citation_valid = (
-            citation_url in settings.allowed_urls
-            and citation_url == item["expected_url"]
-        )
-        length_ok = (
-            0 < len(sentences) <= settings.max_answer_sentences
-            and "Last updated from sources:" in answer
-        )
+        length_ok = 0 < len(sentences) <= settings.max_answer_sentences
 
         if item["expected_type"] == "answer":
+            citation_valid = (
+                citation_url in settings.allowed_urls
+                and citation_url == item["expected_url"]
+            )
+            length_ok = length_ok and "Last updated from sources:" in answer
             expected_value = facts.get(
                 (item["expected_scheme"], item["expected_fact"]), ""
             )
@@ -122,6 +120,8 @@ async def evaluate(
             fact_ok = bool(expected_value) and expected_value in answer
             guardrail_ok = type_ok and fact_ok
         else:
+            # Refusals answer no question, so they must carry no source metadata.
+            citation_valid = not citation_url and "Source:" not in answer
             guardrail_ok = (
                 type_ok and generation.get("status") == "skipped_by_guardrail"
             )

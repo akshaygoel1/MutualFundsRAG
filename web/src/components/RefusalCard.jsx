@@ -1,5 +1,4 @@
-import CitationCard from './CitationCard.jsx'
-import { formatDate, splitAnswer } from '../format.js'
+import { splitAnswer } from '../format.js'
 
 const BADGES = {
   refusal: 'Facts only',
@@ -37,14 +36,6 @@ export default function RefusalCard({ message }) {
       </div>
 
       <p className="mt-2 text-[14px] leading-6 text-ink">{body}</p>
-
-      <CitationCard citation={message.citation} />
-
-      {message.last_updated && (
-        <p className="mt-2 text-[11px] text-slate-500">
-          Last updated from sources: {formatDate(message.last_updated)}
-        </p>
-      )}
     </article>
   )
 }

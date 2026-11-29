@@ -153,12 +153,13 @@ npm.cmd run dev
 
 Open <http://127.0.0.1:5173>. The shell has three example chips, a pinned composer
 with the persistent “Facts-only. No investment advice.” line, one citation card per
-answer, an amber refusal card for `refusal | pii_block | coverage_gap | out_of_scope |
-clarify`, and a five-stage “How this answer was built” timeline. PII is redacted in
-the user bubble as well as the response. `VITE_API_BASE` overrides the API origin.
+answered question, and an amber refusal card for `refusal | pii_block |
+coverage_gap | out_of_scope | clarify`. Refusals carry no source link or update
+date. PII is redacted in the user bubble as well as the response. `VITE_API_BASE`
+overrides the API origin.
 
-Verified in-browser: factual answer (0.74%), trace panel with all five stages,
-advice refusal, PII block with no PAN echo, and no horizontal overflow at 390px.
+Verified in-browser: factual answer (0.74%), advice refusal with no source,
+PII block with no PAN echo, and no horizontal overflow at 390px.
 
 ## P8 verification
 

@@ -163,7 +163,7 @@ See §12. Requirements: welcome line, 3 example questions, persistent "Facts-onl
 ### FR-11 — Observability (demo-grade)
 
 - Per-request trace: detected intent, detected scheme/fact, retrieved chunk IDs + scores, prompt tokens, model output, validation result.
-- A collapsible "How this answer was built" panel in the UI showing the 4 RAG stages for the current query — this directly serves the "each stage explicitly mentioned" goal.
+- The five stages stay visible in the API trace for the live demo; the UI no longer shows a "How this answer was built" panel.
 
 ---
 
@@ -297,7 +297,6 @@ The system is deliberately structured as four independent, separately runnable p
 │        │ 🔗 HDFC ELSS Tax Saver — Groww    ↗       │      │
 │        └───────────────────────────────────────────┘      │
 │        Last updated from sources: 29 Nov 2026             │
-│        ▸ How this answer was built                        │
 │                                                           │
 ├───────────────────────────────────────────────────────────┤
 │  [ Ask about expense ratio, exit load, lock-in…   ]  ➤    │
@@ -314,9 +313,9 @@ The system is deliberately structured as four independent, separately runnable p
 | UI-3 | Persistent disclaimer: "Facts-only. No investment advice." — visible at input, not only in a footer |
 | UI-4 | Every answer card shows one citation as a distinct, clickable, `target="_blank"` card with the page title |
 | UI-5 | "Last updated from sources: DD Mon YYYY" rendered in muted type under each answer |
-| UI-6 | Refusals use a visually distinct (neutral/amber) style, never the success/answer style, and still include one link |
+| UI-6 | Refusals use a visually distinct (neutral/amber) style, never the success/answer style, and show no source link or update date |
 | UI-7 | PII-block responses never echo the detected value back |
-| UI-8 | Collapsible "How this answer was built" showing Loading → Chunking → Embedding → Retrieval → Generation for that query |
+| UI-8 | No process/trace panel is shown in the chat UI; stage details remain in the API trace |
 | UI-9 | Loading state, streaming or progressive reveal, and empty/error states |
 | UI-10 | Responsive down to 390px; keyboard accessible; input autofocuses on load |
 | UI-11 | No dark patterns: no "invest now", no CTA buttons, no scheme promo tiles |
@@ -404,11 +403,11 @@ Each phase is demoable on its own — this is a hard requirement, not a nice-to-
 
 1. [x] All 5 approved pages load, extract, chunk, embed, and are retrievable; a 6th URL is rejected.
 2. [x] A user can ask any of the six fact types for any of the 4 schemes and receive a correct, ≤3-sentence answer with exactly one valid Groww citation and a "Last updated from sources" line.
-3. [x] Advice/opinion prompts are refused politely with one relevant link; no recommendation language appears anywhere in the output.
+3. [x] Advice/opinion prompts are refused politely with no source link or update date; no recommendation language appears anywhere in the output.
 4. [x] PII inputs are blocked without being echoed, logged, or stored.
 5. [x] Return/performance questions produce no computed or compared figures.
 6. [x] The UI matches §12: welcome line, 3 example questions, bottom-pinned input, citation cards, persistent facts-only disclaimer, responsive.
-7. [x] The "How this answer was built" panel shows all four RAG stages for a live query.
+7. [x] The API trace exposes all five RAG stages for a live query; the chat UI shows no process panel.
 8. [x] Each stage can be run and inspected independently from the CLI.
 9. [x] Golden-set results are recorded in `eval/results.csv` and meet the §3 targets (human-correct column left blank for reviewer labelling).
 

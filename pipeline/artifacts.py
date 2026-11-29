@@ -77,8 +77,8 @@ class TraceOut(BaseModel):
 class AnswerOut(BaseModel):
     type: ResponseType
     answer: str
-    citation: Citation
-    last_updated: str
+    citation: Citation | None = None
+    last_updated: str | None = None
     disclaimer: str
     trace: TraceOut
 

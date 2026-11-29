@@ -30,7 +30,7 @@ Generation is treated as a fifth, downstream stage because the guardrail and cit
 | A2 | **Allow-list at the boundary** | Only 5 URLs can enter the system; enforced in the loader, not the UI |
 | A3 | **Guard before generating** | Intent, PII, and advice gates run *before* the Groq call; validation runs after |
 | A4 | **Grounding is structural** | Answers may only cite URLs that came from retrieved chunks; no free-form URLs |
-| A5 | **Audio/visual traceability** | Every response carries a trace object consumed by the UI's "How this answer was built" panel |
+| A5 | **Audio/visual traceability** | Every response carries a trace object for observability; it is not surfaced in the UI |
 | A6 | **Fail closed** | Unknown, ambiguous, low-score, or invalid cases degrade to a safe fixed template, never to an improvised answer |
 | A7 | **Demo-first simplicity** | Local files, local Chroma, single-process FastAPI; no queues, no distributed services |
 
@@ -66,7 +66,7 @@ flowchart LR
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
 │                         Browser (React + Vite)                       │
-│  ChatShell · MessageList · AnswerCard · CitationCard · TracePanel    │
+│  ChatShell · MessageList · AnswerCard · CitationCard · RefusalCard  │
 └───────────────────────────────┬──────────────────────────────────────┘
                                 │ HTTPS/JSON  POST /api/v1/chat
 ┌───────────────────────────────▼──────────────────────────────────────┐
@@ -140,8 +140,7 @@ MutualfundRAG/
 │       ├── ChatShell.jsx
 │       ├── AnswerCard.jsx
 │       ├── CitationCard.jsx
-│       ├── RefusalCard.jsx
-│       └── TracePanel.jsx
+│       └── RefusalCard.jsx
 └── tests/
     ├── test_loader_allowlist.py
     ├── test_chunker.py
@@ -430,7 +429,7 @@ All values are loaded into one `Settings` object at startup. Missing key → cle
 - Each request gets a `request_id`; the trace object mirrors the 5 pipeline stages.
 - Trace fields: intent, detected scheme/fact, PII result, retrieval hits + scores, selected citation, model, validation result, attempts, latency per stage.
 - Redaction happens **before** trace construction; the raw question is never persisted.
-- The UI's `TracePanel` renders `trace.stages` as a labelled 5-step timeline — this is the implementation of PRD FR-11 / UI-8.
+- The five-stage trace remains available through `/api/v1/trace/{request_id}` and in each chat response; the UI does not display it.
 - `/debug` routes are bound to localhost in the demo config.
 
 ---
@@ -580,9 +579,9 @@ python -m eval.run_eval
 - [x] All five stages have a CLI entry point and produce the artifact contract in §6.2.
 - [x] No module outside `pipeline/` performs network I/O to Groww.
 - [x] No PII value appears in logs, traces, vector store, or Groq payloads.
-- [x] Every response type contains exactly one allow-listed URL.
-- [x] Refusals never reach the LLM.
-- [x] "How this answer was built" displays Loading → Chunking → Embedding → Retrieval → Generation.
+- [x] Every answered response contains exactly one allow-listed URL.
+- [x] Refusals never reach the LLM and carry no source or update date.
+- [x] The trace exposes Loading → Chunking → Embedding → Retrieval → Generation without a UI panel.
 - [x] Golden-set metrics meet PRD §3 targets.
 
 ---

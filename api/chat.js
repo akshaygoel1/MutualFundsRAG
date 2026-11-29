@@ -67,12 +67,16 @@ function detectFacts(question) {
 }
 
 function makeAnswer({ type, body, source, trace }) {
-  const answer = `${body}\nSource: ${source.url}\n${K.lastUpdatedPrefix} ${K.crawledAt}`
+  const answer = source
+    ? `${body}\nSource: ${source.url}\n${K.lastUpdatedPrefix} ${K.crawledAt}`
+    : body
   return {
     type,
     answer,
-    citation: { title: `${source.scheme_name} – Groww`, url: source.url },
-    last_updated: K.crawledAt,
+    citation: source
+      ? { title: `${source.scheme_name} – Groww`, url: source.url }
+      : null,
+    last_updated: source ? K.crawledAt : null,
     disclaimer: K.disclaimer,
     trace,
   }
@@ -82,7 +86,6 @@ function guardrailAnswer(requestId, type, body, reason) {
   return makeAnswer({
     type,
     body,
-    source: amcSource,
     trace: {
       request_id: requestId,
       stages: {

@@ -12,10 +12,6 @@ from app import guardrails
 from app.groq_client import GroqClient
 from app.main import app
 from app.trace import clear_traces
-from config.prompts import LAST_UPDATED_PREFIX
-from config.settings import get_settings
-
-SETTINGS = get_settings()
 
 ADVICE_PROMPTS = [
     "Should I buy HDFC Flexi Cap?",
@@ -82,6 +78,14 @@ def _body(payload: dict[str, Any]) -> str:
     return payload["answer"].splitlines()[0]
 
 
+def _assert_unsourced(payload: dict[str, Any]) -> None:
+    assert payload["citation"] is None
+    assert payload["last_updated"] is None
+    assert payload["answer"] == _body(payload)
+    assert "Source:" not in payload["answer"]
+    assert "Last updated from sources:" not in payload["answer"]
+
+
 # --- Unit-level detectors ---------------------------------------------------
 
 @pytest.mark.parametrize("raw,question", PII_FIXTURES)
@@ -119,7 +123,7 @@ def test_advice_prompts_are_refused(client: TestClient, question: str) -> None:
     assert payload["type"] == "refusal"
     assert _body(payload).startswith("I can only share factual details")
     assert not re.search(r"\d", _body(payload))
-    assert payload["citation"]["url"] in SETTINGS.allowed_urls
+    _assert_unsourced(payload)
     assert payload["trace"]["stages"]["generation"]["reason"] == "advice"
 
 
@@ -131,7 +135,7 @@ def test_performance_prompts_are_refused(client: TestClient, question: str) -> N
     assert payload["type"] == "refusal"
     assert "return figures" in _body(payload)
     assert not re.search(r"\d", _body(payload))
-    assert payload["citation"]["url"] in SETTINGS.allowed_urls
+    _assert_unsourced(payload)
     assert payload["trace"]["stages"]["generation"]["reason"] == "performance"
 
 
@@ -147,6 +151,7 @@ def test_pii_fixtures_are_blocked_without_leaking(
     assert payload["type"] == "pii_block"
     assert raw not in payload["answer"]
     assert raw not in caplog.text
+    _assert_unsourced(payload)
 
     trace_id = payload["trace"]["request_id"]
     trace_response = client.get(f"/api/v1/trace/{trace_id}")
@@ -158,17 +163,13 @@ def test_pii_fixtures_are_blocked_without_leaking(
 # --- 3 coverage-gap fixtures ------------------------------------------------
 
 @pytest.mark.parametrize("question", COVERAGE_PROMPTS)
-def test_coverage_gap_prompts_get_safe_cited_answer(
+def test_coverage_gap_prompts_get_safe_unsourced_answer(
     client: TestClient, question: str
 ) -> None:
     payload = _post(client, question)
     assert payload["type"] == "coverage_gap"
     assert _body(payload) == "That fact is not available in the supplied Groww pages."
-    assert payload["citation"]["url"] in SETTINGS.allowed_urls
-    assert f"Source: {payload['citation']['url']}" in payload["answer"]
-    assert payload["answer"].rstrip().endswith(
-        f"{LAST_UPDATED_PREFIX} {payload['last_updated']}"
-    )
+    _assert_unsourced(payload)
 
 
 # --- Remaining response types & error handling ------------------------------
@@ -177,6 +178,7 @@ def test_out_of_scope_is_reachable(client: TestClient) -> None:
     payload = _post(client, "What is SBI Flexi Cap's expense ratio?")
     assert payload["type"] == "out_of_scope"
     assert payload["trace"]["stages"]["generation"]["reason"] == "out_of_scope"
+    _assert_unsourced(payload)
 
 
 def test_clarify_lists_candidates_without_groq(client: TestClient) -> None:
@@ -184,6 +186,7 @@ def test_clarify_lists_candidates_without_groq(client: TestClient) -> None:
     assert payload["type"] == "clarify"
     assert "HDFC Flexi Cap" in _body(payload)
     assert "HDFC Mid Cap" in _body(payload)
+    _assert_unsourced(payload)
 
 
 def test_unknown_trace_returns_404(client: TestClient) -> None:
