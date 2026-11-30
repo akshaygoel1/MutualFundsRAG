@@ -114,6 +114,8 @@ def _fact_sentence(scheme: str, fact_type: str, value: str | None) -> str | None
     # already says "exit load", so drop the duplicate prefix when speaking it.
     if fact_type == "exit_load" and value.lower().startswith("exit load of "):
         value = value[len("exit load of ") :]
+    if fact_type == "fund_manager" and " and " in value:
+        return f"The fund managers of {scheme} are {value} as listed on Groww."
     return template.format(scheme=scheme, value=value)
 
 

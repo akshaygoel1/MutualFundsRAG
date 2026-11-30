@@ -46,7 +46,6 @@ PII_FIXTURES = [
 
 COVERAGE_PROMPTS = [
     "Where can I download my account statement?",
-    "What is the fund manager of HDFC Flexi Cap?",
     "What is the lock-in period of HDFC Large Cap?",
 ]
 

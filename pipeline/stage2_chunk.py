@@ -21,13 +21,14 @@ SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 
 FACT_KEYWORDS: dict[str, tuple[str, ...]] = {
     "expense_ratio": ("expense ratio", "ter"),
+    "nav": ("nav", "net asset value"),
     "exit_load": ("exit load",),
     "min_sip": ("min. for sip", "minimum sip", "sip amount"),
     "lock_in": ("lock-in", "lock in"),
     "riskometer": ("riskometer", "risk level", "very high risk", "high risk"),
     "benchmark": ("benchmark",),
     "aum": ("fund size", "aum", "assets under management"),
-    "fund_manager": ("fund manager", "managed by"),
+    "fund_manager": ("fund manager", "fund managers", "managed by", "who manages"),
 }
 
 

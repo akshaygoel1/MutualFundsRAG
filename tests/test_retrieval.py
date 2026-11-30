@@ -114,6 +114,16 @@ def test_parse_query_resolves_slots_and_ambiguity() -> None:
     assert combined.fact_type == "nav"  # primary slot stays stable
     assert combined.fact_types == ("nav", "min_sip")
 
+    for question in (
+        "Fund manager of HDFC Mid Cap?",
+        "Fund managers of HDFC Mid Cap?",
+        "Who manages HDFC Mid Cap?",
+        "Who is the manager of HDFC Mid Cap?",
+    ):
+        plan = parse_query(question)
+        assert plan.scheme == "mid_cap"
+        assert plan.fact_type == "fund_manager"
+
     ambiguous = parse_query("Compare large cap and mid cap exit load")
     assert ambiguous.ambiguous is True
     assert len(ambiguous.candidates) == 2

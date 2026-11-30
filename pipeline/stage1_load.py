@@ -265,6 +265,55 @@ def _lock_in_from_text(text: str) -> str | None:
     return f"{amount} {singular}{suffix}"
 
 
+_FUND_MANAGER_HEADER_RE = re.compile(
+    r"^(?:[A-Z]{1,3}\s+)?"
+    r"(?P<name>[A-Z][A-Za-z.'-]+(?:\s+[A-Z][A-Za-z.'-]+)+?)\s+"
+    r"(?:[A-Z][a-z]{2}\s+\d{4})\s*[-–—]\s*"
+    r"(?:Present|[A-Z][a-z]{2}\s+\d{4})$"
+)
+
+
+def _parse_fund_manager_header(text: str) -> str | None:
+    """Turn "CS Chirag Setalvad Jan 2013 - Present" into "Chirag Setalvad"."""
+    cleaned = re.sub(r"\s*View details\s*$", "", text, flags=re.IGNORECASE).strip()
+    match = _FUND_MANAGER_HEADER_RE.match(cleaned)
+    return match.group("name").strip() if match else None
+
+
+def _fund_managers_from_dom(root: Any) -> list[str]:
+    """Read all manager cards; Groww renders them outside normal block tags."""
+    names: list[str] = []
+    headers = root.select("[class*='fundManagement_accordionHeader']")
+    for header in headers:
+        name = _parse_fund_manager_header(
+            " ".join(header.get_text(" ", strip=True).split())
+        )
+        if name and name not in names:
+            names.append(name)
+    if names:
+        return names
+
+    # Fallback for markup changes: the About paragraph names the current manager.
+    for node in root.find_all(string=re.compile(r"Current Fund Manager", re.IGNORECASE)):
+        text = " ".join(node.parent.get_text(" ", strip=True).split())
+        match = re.search(
+            r"([A-Z][A-Za-z.'-]+(?:\s+[A-Z][A-Za-z.'-]+)+)\s+is\s+the\s+Current\s+Fund\s+Manager",
+            text,
+        )
+        if match:
+            names.append(match.group(1))
+            break
+    return names
+
+
+def _format_fund_managers(names: list[str]) -> str:
+    if len(names) == 1:
+        return names[0]
+    if len(names) == 2:
+        return f"{names[0]} and {names[1]}"
+    return f"{', '.join(names[:-1])} and {names[-1]}"
+
+
 def _direct_text(tag: Any) -> str:
     """Text owned directly by a tag (not by its children) — avoids parent noise."""
     parts = []
@@ -298,7 +347,7 @@ def _valid_value(fact_type: str, value: str) -> bool:
     if fact_type == "aum":
         return bool(re.search(r"\d", value)) and len(value) < 80
     if fact_type == "fund_manager":
-        return 2 < len(value) <= 100 and "manager" not in lowered
+        return 2 < len(value) <= 200 and "manager" not in lowered
     return True
 
 
@@ -357,6 +406,13 @@ def _dom_facts(root: Any, role: str) -> dict[str, str]:
             if candidate and _valid_value("lock_in", candidate):
                 facts["lock_in"] = candidate
                 break
+
+    if "fund_manager" not in facts:
+        managers = _fund_managers_from_dom(root)
+        if managers:
+            candidate = _format_fund_managers(managers)
+            if _valid_value("fund_manager", candidate):
+                facts["fund_manager"] = candidate
 
     return facts
 

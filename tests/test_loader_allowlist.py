@@ -49,6 +49,32 @@ def test_extraction_produces_labeled_facts_from_fixture() -> None:
     assert page.url == ELSS.url
 
 
+def test_fund_manager_cards_are_extracted_from_dom() -> None:
+    html = """
+    <html><body><main>
+      <h3 class="fundManagement_heading">Fund management</h3>
+      <div class="fundManagement_container">
+        <div class="fundManagement_accordionHeader">CS Chirag Setalvad Jan 2013 - Present View details</div>
+        <div class="fundManagement_accordionHeader">DM Dhruv Muchhal Jun 2023 - Present View details</div>
+      </div>
+    </main></body></html>
+    """
+    page = stage1_load.extract(html, ELSS, crawled_at="2026-11-30T10:12:00+00:00")
+
+    assert page.facts["fund_manager"] == "Chirag Setalvad and Dhruv Muchhal"
+
+
+def test_fund_manager_falls_back_to_about_paragraph() -> None:
+    html = """
+    <html><body><main>
+      <p>Chirag Setalvad is the Current Fund Manager of HDFC ELSS fund.</p>
+    </main></body></html>
+    """
+    page = stage1_load.extract(html, ELSS, crawled_at="2026-11-30T10:12:00+00:00")
+
+    assert page.facts["fund_manager"] == "Chirag Setalvad"
+
+
 def test_disclaimer_is_moved_out_of_answer_blocks() -> None:
     page = stage1_load.extract(SCHEME_HTML, ELSS)
     block_text = " ".join(block["text"] for block in page.blocks)

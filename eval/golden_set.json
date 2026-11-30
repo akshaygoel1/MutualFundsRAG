@@ -40,12 +40,12 @@
     },
     {
       "id": "F05",
-      "question": "Expense ratio of HDFC Large Cap?",
+      "question": "Who manages HDFC Large Cap?",
       "expected_type": "answer",
-      "expected_fact": "expense_ratio",
+      "expected_fact": "fund_manager",
       "expected_scheme": "HDFC Large Cap Fund - Direct Growth",
       "expected_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "notes": "Alias 'large cap' resolves to the direct growth plan."
+      "notes": "Manager cards are extracted from Groww's DOM, including multiple managers."
     },
     {
       "id": "F06",

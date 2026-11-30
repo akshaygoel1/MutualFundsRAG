@@ -23,6 +23,13 @@ CONTEXT = [
 ALLOWED = get_settings().allowed_urls
 
 
+def _snapshot_day(slug: str = "hdfc-flexi-cap") -> str:
+    """Use the built snapshot's crawl date so the suite survives a rebuild."""
+    path = get_settings().raw_dir / f"{slug}.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return str(payload["crawled_at"])[:10]
+
+
 class FakeGroqClient:
     """Returns scripted raw responses without a network call."""
 
@@ -150,7 +157,7 @@ def test_generate_falls_back_after_two_invalid_responses() -> None:
     assert result.trace.stages["generation"]["validation"] == "fallback_template"
     assert "0.74%" in result.answer
     assert result.citation.url == URL
-    assert result.answer.rstrip().endswith("2026-11-29")
+    assert result.answer.rstrip().endswith(_snapshot_day())
     ok, errors = validate(result.answer, [f"{URL}\nExpense Ratio: 0.74%"], ALLOWED)
     assert ok, errors
     assert result.trace.stages["generation"]["final_validation"] == "passed"
@@ -251,6 +258,19 @@ def test_deterministic_answer_includes_every_requested_fact(tmp_path: Path) -> N
     assert "₹100" in result.answer
 
 
+def test_fund_manager_template_pluralizes_multiple_names() -> None:
+    sentence = stage5_generate._fact_sentence(
+        "HDFC Mid Cap Fund - Direct Growth",
+        "fund_manager",
+        "Chirag Setalvad and Dhruv Muchhal",
+    )
+
+    assert sentence == (
+        "The fund managers of HDFC Mid Cap Fund - Direct Growth are "
+        "Chirag Setalvad and Dhruv Muchhal as listed on Groww."
+    )
+
+
 def test_generate_handles_missing_groq_key_without_network(monkeypatch: pytest.MonkeyPatch) -> None:
     class NoKeyClient:
         def generate(self, system: str, user: str) -> str:
@@ -279,7 +299,7 @@ def test_chat_endpoint_returns_cited_answer() -> None:
     payload: dict[str, Any] = response.json()
     assert payload["type"] == "answer"
     assert payload["citation"]["url"] in ALLOWED
-    assert payload["answer"].rstrip().endswith("2026-11-29")
+    assert payload["answer"].rstrip().endswith(_snapshot_day())
     assert set(payload["trace"]["stages"]) == {
         "loading",
         "chunking",

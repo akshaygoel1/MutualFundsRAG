@@ -70,7 +70,8 @@ FACT_PATTERNS: dict[str, re.Pattern[str]] = {
         r"\b(aum|fund\s*size|assets\s+under\s+management)\b", re.IGNORECASE
     ),
     "fund_manager": re.compile(
-        r"\b(fund\s*manager|managed\s*by|fund\s*management)\b", re.IGNORECASE
+        r"\b(fund\s*managers?|managed\s*by|fund\s*management|who\s+manages?|manager)\b",
+        re.IGNORECASE,
     ),
     "statement_download": re.compile(
         r"\b(statement|account\s*statement|download\s*statement)\b", re.IGNORECASE

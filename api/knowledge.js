@@ -61,206 +61,234 @@ export const KNOWLEDGE = {
       "fact_type": "expense_ratio",
       "value": "1.18%",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-29T09:54:36+00:00"
+      "crawled_at": "2026-11-30T11:01:48+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
       "fact_type": "nav",
       "value": "₹1,576.72",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-29T09:54:36+00:00"
+      "crawled_at": "2026-11-30T11:01:48+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
       "fact_type": "exit_load",
       "value": "Nil",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-29T09:54:36+00:00"
+      "crawled_at": "2026-11-30T11:01:48+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
       "fact_type": "min_sip",
       "value": "₹500",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-29T09:54:36+00:00"
+      "crawled_at": "2026-11-30T11:01:48+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
       "fact_type": "benchmark",
       "value": "NIFTY 500 Total Return Index",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-29T09:54:36+00:00"
+      "crawled_at": "2026-11-30T11:01:48+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
       "fact_type": "aum",
       "value": "₹15,108.43 Cr",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-29T09:54:36+00:00"
+      "crawled_at": "2026-11-30T11:01:48+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
       "fact_type": "riskometer",
       "value": "Very High",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-29T09:54:36+00:00"
+      "crawled_at": "2026-11-30T11:01:48+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
       "fact_type": "lock_in",
       "value": "3 years",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-29T09:54:36+00:00"
+      "crawled_at": "2026-11-30T11:01:48+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "fund_manager",
+      "value": "Amar Kalkundrikar and Dhruv Muchhal",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-11-30T11:01:48+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
       "fact_type": "expense_ratio",
       "value": "0.74%",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:34+00:00"
+      "crawled_at": "2026-11-30T11:01:46+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
       "fact_type": "nav",
       "value": "₹2,410.36",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:34+00:00"
+      "crawled_at": "2026-11-30T11:01:46+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
       "fact_type": "exit_load",
       "value": "Exit load of 1% if redeemed within 1 year",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:34+00:00"
+      "crawled_at": "2026-11-30T11:01:46+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
       "fact_type": "min_sip",
       "value": "₹100",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:34+00:00"
+      "crawled_at": "2026-11-30T11:01:46+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
       "fact_type": "benchmark",
       "value": "NIFTY 500 Total Return Index",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:34+00:00"
+      "crawled_at": "2026-11-30T11:01:46+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
       "fact_type": "aum",
       "value": "₹1,10,441.27 Cr",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:34+00:00"
+      "crawled_at": "2026-11-30T11:01:46+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
       "fact_type": "riskometer",
       "value": "Very High",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:34+00:00"
+      "crawled_at": "2026-11-30T11:01:46+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "fund_manager",
+      "value": "Dhruv Muchhal and Amit Ganatra",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-11-30T11:01:46+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
       "fact_type": "expense_ratio",
       "value": "0.99%",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:32+00:00"
+      "crawled_at": "2026-11-30T11:01:44+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
       "fact_type": "nav",
       "value": "₹1,283.74",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:32+00:00"
+      "crawled_at": "2026-11-30T11:01:44+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
       "fact_type": "exit_load",
       "value": "Exit load of 1% if redeemed within 1 year",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:32+00:00"
+      "crawled_at": "2026-11-30T11:01:44+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
       "fact_type": "min_sip",
       "value": "₹100",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:32+00:00"
+      "crawled_at": "2026-11-30T11:01:44+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
       "fact_type": "benchmark",
       "value": "NIFTY 100 Total Return Index",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:32+00:00"
+      "crawled_at": "2026-11-30T11:01:44+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
       "fact_type": "aum",
       "value": "₹37,466.30 Cr",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:32+00:00"
+      "crawled_at": "2026-11-30T11:01:44+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
       "fact_type": "riskometer",
       "value": "Very High",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:32+00:00"
+      "crawled_at": "2026-11-30T11:01:44+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "fund_manager",
+      "value": "Rahul Baijal and Dhruv Muchhal",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-11-30T11:01:44+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
       "fact_type": "expense_ratio",
       "value": "0.73%",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:38+00:00"
+      "crawled_at": "2026-11-30T11:01:50+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
       "fact_type": "nav",
       "value": "₹232.01",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:38+00:00"
+      "crawled_at": "2026-11-30T11:01:50+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
       "fact_type": "exit_load",
       "value": "Exit load of 1% if redeemed within 1 year",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:38+00:00"
+      "crawled_at": "2026-11-30T11:01:50+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
       "fact_type": "min_sip",
       "value": "₹100",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:38+00:00"
+      "crawled_at": "2026-11-30T11:01:50+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
       "fact_type": "benchmark",
       "value": "NIFTY Midcap 150 Total Return Index",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:38+00:00"
+      "crawled_at": "2026-11-30T11:01:50+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
       "fact_type": "aum",
       "value": "₹1,00,687.07 Cr",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:38+00:00"
+      "crawled_at": "2026-11-30T11:01:50+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
       "fact_type": "riskometer",
       "value": "Very High",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-29T09:54:38+00:00"
+      "crawled_at": "2026-11-30T11:01:50+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "fund_manager",
+      "value": "Chirag Setalvad and Dhruv Muchhal",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-11-30T11:01:50+00:00"
     }
   ],
-  "crawledAt": "2026-11-29",
+  "crawledAt": "2026-11-30",
   "schemeNames": {
     "large_cap": "HDFC Large Cap Fund - Direct Growth",
     "flexi_cap": "HDFC Flexi Cap Fund - Direct Plan Growth",
@@ -302,7 +330,7 @@ export const KNOWLEDGE = {
     "riskometer": "\\b(riskometer|risk\\s*level|risk\\s*profile)\\b",
     "benchmark": "\\bbenchmark\\b",
     "aum": "\\b(aum|fund\\s*size|assets\\s+under\\s+management)\\b",
-    "fund_manager": "\\b(fund\\s*manager|managed\\s*by|fund\\s*management)\\b",
+    "fund_manager": "\\b(fund\\s*managers?|managed\\s*by|fund\\s*management|who\\s+manages?|manager)\\b",
     "statement_download": "\\b(statement|account\\s*statement|download\\s*statement)\\b"
   },
   "piiPatterns": [
@@ -347,7 +375,7 @@ export const KNOWLEDGE = {
     "aum": "The fund size (AUM) of {scheme} is {value} as listed on Groww.",
     "fund_manager": "The fund manager of {scheme} is {value} as listed on Groww."
   },
-  "genericFallback": "That fact is not available in the supplied Groww pages. Please ask about NAV, expense ratio, exit load, minimum SIP, lock-in, riskometer, benchmark or fund size.",
+  "genericFallback": "That fact is not available in the supplied Groww pages. Please ask about NAV, expense ratio, exit load, minimum SIP, lock-in, riskometer, benchmark, fund size or fund manager.",
   "bodies": {
     "piiBlock": "I can't accept or process personal or account details such as PAN, Aadhaar, account numbers, OTPs, email addresses, or phone numbers. Please don't share them here.",
     "advice": "I can only share factual details listed on the Groww pages, so I can't advise on buying, selling or portfolio decisions.",
@@ -358,6 +386,6 @@ export const KNOWLEDGE = {
   },
   "disclaimer": "Facts-only. No investment advice.",
   "lastUpdatedPrefix": "Last updated from sources:",
-  "systemPrompt": "You are a facts-only assistant for HDFC Mutual Fund schemes listed on Groww.\nAnswer only from the supplied context. Never give advice, never compute or compare returns, and never invent a URL. Keep the answer to at most 3 sentences.\nA labeled fact in the context is authoritative: if a fact label and value appear there, state that value directly. Never say a fact is unavailable when a labeled fact with a value is present.\nWhen the context contains several labeled facts, report each requested value in its own short sentence; use at most three sentences in total.\nOutput exactly this 3-line format and nothing else:\n<body sentence or sentences>\nSource: <one URL copied verbatim from the allowed list>\nLast updated from sources: <crawl date copied verbatim from the context>\nThe Source line and the Last updated line are not part of the body.\nOnly if no labeled fact or prose in the context contains the requested fact, output a single body sentence saying the fact is not available in the supplied Groww pages.",
+  "systemPrompt": "You are a facts-only assistant for HDFC Mutual Fund schemes listed on Groww.\nAnswer only from the supplied context. Never give advice, never compute or compare returns, and never invent a URL. Keep the answer to at most 3 sentences.\nA labeled fact in the context is authoritative: if a fact label and value appear there, state that value directly. Never say a fact is unavailable when a labeled fact with a value is present.\nWhen the context contains several labeled facts, report each requested value in its own short sentence; use at most three sentences in total.\nIf a labeled value lists multiple names, include every name exactly as supplied.\nOutput exactly this 3-line format and nothing else:\n<body sentence or sentences>\nSource: <one URL copied verbatim from the allowed list>\nLast updated from sources: <crawl date copied verbatim from the context>\nThe Source line and the Last updated line are not part of the body.\nOnly if no labeled fact or prose in the context contains the requested fact, output a single body sentence saying the fact is not available in the supplied Groww pages.",
   "userPromptTemplate": "Question: {question}\n\nContext blocks (each with its scheme, source URL and crawl date):\n{context}\n\nAllowed citation URLs for this request (copy exactly one):\n{allowed_urls}\n\nCrawl date: {crawled_at}"
 }

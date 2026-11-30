@@ -123,9 +123,12 @@ function templateBody(schemeName, records) {
     }
     const template = K.factTemplates[record.fact_type]
     if (!template || !schemeName) continue
-    const sentence = template
-      .replaceAll('{scheme}', schemeName)
-      .replaceAll('{value}', spoken)
+    const sentence =
+      record.fact_type === 'fund_manager' && spoken.includes(' and ')
+        ? `The fund managers of ${schemeName} are ${spoken} as listed on Groww.`
+        : template
+            .replaceAll('{scheme}', schemeName)
+            .replaceAll('{value}', spoken)
     if (!sentences.includes(sentence) && sentences.length < K.maxSentences) {
       sentences.push(sentence)
     }
