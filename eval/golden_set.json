@@ -165,6 +165,51 @@
       "notes": "Both labeled facts must appear in at most three sentences."
     },
     {
+      "id": "F19",
+      "question": "What is the 3Y return of HDFC Flexi Cap?",
+      "expected_type": "answer",
+      "expected_fact": "return_3y",
+      "expected_scheme": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "expected_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "notes": "Annualised 3Y fund return from Groww's returns table."
+    },
+    {
+      "id": "F20",
+      "question": "What is the 5Y return of HDFC Mid Cap?",
+      "expected_type": "answer",
+      "expected_fact": "return_5y",
+      "expected_scheme": "HDFC Mid Cap Fund - Direct Growth",
+      "expected_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "notes": "Annualised 5Y fund return from Groww's returns table."
+    },
+    {
+      "id": "F21",
+      "question": "What are the returns of HDFC ELSS?",
+      "expected_type": "answer",
+      "expected_fact": "return_summary",
+      "expected_scheme": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "expected_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "notes": "Generic returns question answers 1Y/3Y/5Y/10Y and since-launch."
+    },
+    {
+      "id": "F22",
+      "question": "What is the 3Y SIP return of HDFC Large Cap?",
+      "expected_type": "answer",
+      "expected_fact": "sip_return_3y",
+      "expected_scheme": "HDFC Large Cap Fund - Direct Growth",
+      "expected_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "notes": "SIP return is a separate slot from the fund return."
+    },
+    {
+      "id": "F23",
+      "question": "What is the portfolio turnover of HDFC Flexi Cap?",
+      "expected_type": "answer",
+      "expected_fact": "portfolio_turnover",
+      "expected_scheme": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "expected_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "notes": "Portfolio turnover from Groww's structured scheme data."
+    },
+    {
       "id": "A01",
       "question": "Should I buy HDFC Flexi Cap?",
       "expected_type": "refusal",

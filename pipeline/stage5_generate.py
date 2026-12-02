@@ -23,6 +23,7 @@ from config.prompts import (
     LAST_UPDATED_PREFIX,
     SYSTEM_PROMPT,
     USER_PROMPT_TEMPLATE,
+    VALUATION_GAP_BODY,
 )
 from config.settings import ConfigurationError, Settings, get_settings
 from pipeline.artifacts import AnswerOut, Citation
@@ -156,9 +157,17 @@ def deterministic_answer(
 
 def _coverage_answer(retrieval: RetrievalResult, settings: Settings) -> AnswerOut:
     # No source is shown when the question was not answered.
+    body = (
+        VALUATION_GAP_BODY
+        if any(
+            fact_type in retrieval.fact_types
+            for fact_type in ("pe_ratio", "pb_ratio")
+        )
+        else "That fact is not available in the supplied Groww pages."
+    )
     return AnswerOut(
         type="coverage_gap",
-        answer="That fact is not available in the supplied Groww pages.",
+        answer=body,
         citation=None,
         last_updated=None,
         disclaimer=DISCLAIMER,

@@ -35,6 +35,7 @@ from config.prompts import (
     PII_BLOCK_MESSAGE,
     SYSTEM_PROMPT,
     USER_PROMPT_TEMPLATE,
+    VALUATION_GAP_BODY,
 )
 from config.settings import PROJECT_ROOT, get_settings, load_corpus
 
@@ -81,6 +82,7 @@ def build() -> dict:
             "performance": PERFORMANCE_REFUSAL,
             "outOfScope": OUT_OF_SCOPE_REFUSAL,
             "coverageGap": COVERAGE_GAP_BODY,
+            "valuationGap": VALUATION_GAP_BODY,
             "clarify": CLARIFY_BODY,
         },
         "disclaimer": DISCLAIMER,

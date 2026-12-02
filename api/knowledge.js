@@ -46,249 +46,1701 @@ export const KNOWLEDGE = {
   ],
   "factTypes": [
     "expense_ratio",
+    "base_expense_ratio",
     "nav",
+    "nav_date",
     "exit_load",
     "min_sip",
+    "min_investment",
+    "min_withdrawal",
     "lock_in",
     "riskometer",
     "benchmark",
     "aum",
-    "fund_manager"
+    "fund_manager",
+    "launch_date",
+    "groww_rating",
+    "stamp_duty",
+    "holding_count",
+    "objective",
+    "return_summary",
+    "return_1d",
+    "return_1w",
+    "return_1m",
+    "return_3m",
+    "return_6m",
+    "return_9m",
+    "return_1y",
+    "return_2y",
+    "return_3y",
+    "return_4y",
+    "return_5y",
+    "return_7y",
+    "return_10y",
+    "return_all",
+    "sip_return_3m",
+    "sip_return_6m",
+    "sip_return_9m",
+    "sip_return_1y",
+    "sip_return_2y",
+    "sip_return_3y",
+    "sip_return_4y",
+    "sip_return_5y",
+    "sip_return_10y",
+    "sip_return_all",
+    "category_return_1y",
+    "category_return_3y",
+    "category_return_5y",
+    "category_return_10y",
+    "category_return_all",
+    "rank_1y",
+    "rank_3y",
+    "rank_5y",
+    "rank_10y",
+    "portfolio_turnover",
+    "alpha",
+    "beta",
+    "sharpe_ratio",
+    "sortino_ratio",
+    "information_ratio",
+    "standard_deviation",
+    "pe_ratio",
+    "pb_ratio"
   ],
   "facts": [
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_1d",
+      "value": "-0.5%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_1w",
+      "value": "2.0%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_1m",
+      "value": "11.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_3m",
+      "value": "6.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_6m",
+      "value": "12.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_9m",
+      "value": "3.5%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_1y",
+      "value": "0.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_2y",
+      "value": "5.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_3y",
+      "value": "13.6%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_4y",
+      "value": "15.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_5y",
+      "value": "15.6%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_7y",
+      "value": "16.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_10y",
+      "value": "14.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_all",
+      "value": "14.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "return_summary",
+      "value": "0.7% over 1 year, 13.6% over 3 years, 15.6% over 5 years, 14.3% over 10 years and 14.4% since launch",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sip_return_3m",
+      "value": "149.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sip_return_6m",
+      "value": "38.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sip_return_9m",
+      "value": "29.0%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sip_return_1y",
+      "value": "17.1%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sip_return_2y",
+      "value": "8.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sip_return_3y",
+      "value": "7.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sip_return_4y",
+      "value": "12.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sip_return_5y",
+      "value": "14.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sip_return_10y",
+      "value": "15.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sip_return_all",
+      "value": "14.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "category_return_1y",
+      "value": "2.1%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "category_return_3y",
+      "value": "12.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "category_return_5y",
+      "value": "12.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "category_return_10y",
+      "value": "14.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "category_return_all",
+      "value": "17.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "rank_1y",
+      "value": "29 out of 40",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "rank_3y",
+      "value": "8 out of 39",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "rank_5y",
+      "value": "3 out of 33",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "rank_10y",
+      "value": "18 out of 29",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "portfolio_turnover",
+      "value": "32%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "alpha",
+      "value": "2.95",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "beta",
+      "value": "0.88",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sharpe_ratio",
+      "value": "0.59",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "sortino_ratio",
+      "value": "0.75",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "information_ratio",
+      "value": "0.51",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "standard_deviation",
+      "value": "14.83%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
       "fact_type": "expense_ratio",
       "value": "1.18%",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-30T11:01:48+00:00"
+      "crawled_at": "2026-12-02T08:27:59+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
-      "fact_type": "nav",
-      "value": "₹1,576.72",
+      "fact_type": "base_expense_ratio",
+      "value": "0.96%",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-30T11:01:48+00:00"
-    },
-    {
-      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
-      "fact_type": "exit_load",
-      "value": "Nil",
-      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-30T11:01:48+00:00"
-    },
-    {
-      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
-      "fact_type": "min_sip",
-      "value": "₹500",
-      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-30T11:01:48+00:00"
-    },
-    {
-      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
-      "fact_type": "benchmark",
-      "value": "NIFTY 500 Total Return Index",
-      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-30T11:01:48+00:00"
+      "crawled_at": "2026-12-02T08:27:59+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
       "fact_type": "aum",
       "value": "₹15,108.43 Cr",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-30T11:01:48+00:00"
+      "crawled_at": "2026-12-02T08:27:59+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
-      "fact_type": "riskometer",
-      "value": "Very High",
+      "fact_type": "nav",
+      "value": "₹1,598.15",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-30T11:01:48+00:00"
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "nav_date",
+      "value": "01-Dec-2026",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "min_investment",
+      "value": "₹500",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "min_withdrawal",
+      "value": "₹500",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "launch_date",
+      "value": "01-Jan-2013",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "groww_rating",
+      "value": "5 out of 5",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "stamp_duty",
+      "value": "0.005% (from July 1st, 2020)",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "holding_count",
+      "value": "64",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "benchmark",
+      "value": "NIFTY 500 Total Return Index",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "objective",
+      "value": "The scheme seeks to generate capital appreciation / income from a portfolio, comprising predominantly of equity & equity related instruments.",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
       "fact_type": "lock_in",
       "value": "3 years",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-30T11:01:48+00:00"
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "riskometer",
+      "value": "Very High",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "exit_load",
+      "value": "Nil",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "fact_type": "min_sip",
+      "value": "₹500",
+      "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "crawled_at": "2026-12-02T08:27:59+00:00"
     },
     {
       "scheme_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
       "fact_type": "fund_manager",
       "value": "Amar Kalkundrikar and Dhruv Muchhal",
       "source_url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
-      "crawled_at": "2026-11-30T11:01:48+00:00"
+      "crawled_at": "2026-12-02T08:27:59+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_1d",
+      "value": "-0.6%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_1w",
+      "value": "2.0%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_1m",
+      "value": "11.6%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_3m",
+      "value": "6.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_6m",
+      "value": "15.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_9m",
+      "value": "7.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_1y",
+      "value": "6.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_2y",
+      "value": "9.1%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_3y",
+      "value": "16.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_4y",
+      "value": "17.6%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_5y",
+      "value": "18.8%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_7y",
+      "value": "19.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_10y",
+      "value": "17.1%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_all",
+      "value": "16.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "return_summary",
+      "value": "6.9% over 1 year, 16.9% over 3 years, 18.8% over 5 years, 17.1% over 10 years and 16.3% since launch",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sip_return_3m",
+      "value": "150.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sip_return_6m",
+      "value": "42.8%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sip_return_9m",
+      "value": "34.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sip_return_1y",
+      "value": "23.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sip_return_2y",
+      "value": "13.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sip_return_3y",
+      "value": "12.0%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sip_return_4y",
+      "value": "15.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sip_return_5y",
+      "value": "17.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sip_return_10y",
+      "value": "18.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sip_return_all",
+      "value": "17.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "category_return_1y",
+      "value": "3.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "category_return_3y",
+      "value": "12.8%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "category_return_5y",
+      "value": "12.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "category_return_10y",
+      "value": "14.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "category_return_all",
+      "value": "14.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "rank_1y",
+      "value": "21 out of 72",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "rank_3y",
+      "value": "7 out of 56",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "rank_5y",
+      "value": "1 out of 40",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "rank_10y",
+      "value": "2 out of 22",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "portfolio_turnover",
+      "value": "29%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "alpha",
+      "value": "6.12",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "beta",
+      "value": "0.85",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sharpe_ratio",
+      "value": "0.82",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "sortino_ratio",
+      "value": "1.02",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "information_ratio",
+      "value": "1.13",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "standard_deviation",
+      "value": "14.40%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
       "fact_type": "expense_ratio",
       "value": "0.74%",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:46+00:00"
+      "crawled_at": "2026-12-02T08:27:57+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
-      "fact_type": "nav",
-      "value": "₹2,410.36",
+      "fact_type": "base_expense_ratio",
+      "value": "0.56%",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:46+00:00"
-    },
-    {
-      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
-      "fact_type": "exit_load",
-      "value": "Exit load of 1% if redeemed within 1 year",
-      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:46+00:00"
-    },
-    {
-      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
-      "fact_type": "min_sip",
-      "value": "₹100",
-      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:46+00:00"
-    },
-    {
-      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
-      "fact_type": "benchmark",
-      "value": "NIFTY 500 Total Return Index",
-      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:46+00:00"
+      "crawled_at": "2026-12-02T08:27:57+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
       "fact_type": "aum",
       "value": "₹1,10,441.27 Cr",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:46+00:00"
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "nav",
+      "value": "₹2,440.98",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "nav_date",
+      "value": "01-Dec-2026",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "min_investment",
+      "value": "₹100",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "min_withdrawal",
+      "value": "₹100",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "launch_date",
+      "value": "01-Jan-2013",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "groww_rating",
+      "value": "5 out of 5",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "stamp_duty",
+      "value": "0.005% (from July 1st, 2020)",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "holding_count",
+      "value": "90",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "benchmark",
+      "value": "NIFTY 500 Total Return Index",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "objective",
+      "value": "The scheme seeks to generate capital appreciation / income from a portfolio, predominantly invested in equity & equity related instruments.",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
       "fact_type": "riskometer",
       "value": "Very High",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:46+00:00"
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "exit_load",
+      "value": "Exit load of 1% if redeemed within 1 year",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "fact_type": "min_sip",
+      "value": "₹100",
+      "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:57+00:00"
     },
     {
       "scheme_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
       "fact_type": "fund_manager",
       "value": "Dhruv Muchhal and Amit Ganatra",
       "source_url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:46+00:00"
+      "crawled_at": "2026-12-02T08:27:57+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_1d",
+      "value": "-0.6%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_1w",
+      "value": "1.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_1m",
+      "value": "11.5%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_3m",
+      "value": "5.0%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_6m",
+      "value": "11.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_9m",
+      "value": "3.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_1y",
+      "value": "1.5%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_2y",
+      "value": "3.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_3y",
+      "value": "9.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_4y",
+      "value": "11.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_5y",
+      "value": "12.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_7y",
+      "value": "13.8%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_10y",
+      "value": "13.5%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_all",
+      "value": "13.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "return_summary",
+      "value": "1.5% over 1 year, 9.9% over 3 years, 12.7% over 5 years, 13.5% over 10 years and 13.3% since launch",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sip_return_3m",
+      "value": "142.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sip_return_6m",
+      "value": "33.1%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sip_return_9m",
+      "value": "26.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sip_return_1y",
+      "value": "15.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sip_return_2y",
+      "value": "7.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sip_return_3y",
+      "value": "6.0%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sip_return_4y",
+      "value": "9.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sip_return_5y",
+      "value": "11.0%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sip_return_10y",
+      "value": "13.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sip_return_all",
+      "value": "13.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "category_return_1y",
+      "value": "1.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "category_return_3y",
+      "value": "12.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "category_return_5y",
+      "value": "11.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "category_return_10y",
+      "value": "13.8%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "category_return_all",
+      "value": "13.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "rank_1y",
+      "value": "58 out of 110",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "rank_3y",
+      "value": "52 out of 81",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "rank_5y",
+      "value": "9 out of 66",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "rank_10y",
+      "value": "13 out of 42",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "portfolio_turnover",
+      "value": "18%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "alpha",
+      "value": "-0.36",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "beta",
+      "value": "0.95",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sharpe_ratio",
+      "value": "0.37",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "sortino_ratio",
+      "value": "0.48",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "information_ratio",
+      "value": "-0.27",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "standard_deviation",
+      "value": "15.32%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
       "fact_type": "expense_ratio",
-      "value": "0.99%",
+      "value": "0.98%",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:44+00:00"
+      "crawled_at": "2026-12-02T08:27:55+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
-      "fact_type": "nav",
-      "value": "₹1,283.74",
+      "fact_type": "base_expense_ratio",
+      "value": "0.80%",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:44+00:00"
-    },
-    {
-      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
-      "fact_type": "exit_load",
-      "value": "Exit load of 1% if redeemed within 1 year",
-      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:44+00:00"
-    },
-    {
-      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
-      "fact_type": "min_sip",
-      "value": "₹100",
-      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:44+00:00"
-    },
-    {
-      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
-      "fact_type": "benchmark",
-      "value": "NIFTY 100 Total Return Index",
-      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:44+00:00"
+      "crawled_at": "2026-12-02T08:27:55+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
       "fact_type": "aum",
       "value": "₹37,466.30 Cr",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:44+00:00"
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "nav",
+      "value": "₹1,299.19",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "nav_date",
+      "value": "01-Dec-2026",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "min_investment",
+      "value": "₹100",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "min_withdrawal",
+      "value": "₹100",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "launch_date",
+      "value": "01-Jan-2013",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "groww_rating",
+      "value": "4 out of 5",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "stamp_duty",
+      "value": "0.005% (from July 1st, 2020)",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "holding_count",
+      "value": "48",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "benchmark",
+      "value": "NIFTY 100 Total Return Index",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "objective",
+      "value": "The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Large-Cap companies.",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
       "fact_type": "riskometer",
       "value": "Very High",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:44+00:00"
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "exit_load",
+      "value": "Exit load of 1% if redeemed within 1 year",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Large Cap Fund - Direct Growth",
+      "fact_type": "min_sip",
+      "value": "₹100",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:27:55+00:00"
     },
     {
       "scheme_name": "HDFC Large Cap Fund - Direct Growth",
       "fact_type": "fund_manager",
       "value": "Rahul Baijal and Dhruv Muchhal",
       "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:44+00:00"
+      "crawled_at": "2026-12-02T08:27:55+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_1d",
+      "value": "-0.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_1w",
+      "value": "1.0%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_1m",
+      "value": "8.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_3m",
+      "value": "-1.2%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_6m",
+      "value": "6.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_9m",
+      "value": "4.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_1y",
+      "value": "3.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_2y",
+      "value": "6.6%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_3y",
+      "value": "15.1%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_4y",
+      "value": "19.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_5y",
+      "value": "19.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_7y",
+      "value": "22.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_10y",
+      "value": "17.9%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_all",
+      "value": "19.8%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "return_summary",
+      "value": "3.4% over 1 year, 15.1% over 3 years, 19.4% over 5 years, 17.9% over 10 years and 19.8% since launch",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sip_return_3m",
+      "value": "69.6%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sip_return_6m",
+      "value": "11.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sip_return_9m",
+      "value": "14.8%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sip_return_1y",
+      "value": "11.1%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sip_return_2y",
+      "value": "9.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sip_return_3y",
+      "value": "9.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sip_return_4y",
+      "value": "14.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sip_return_5y",
+      "value": "17.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sip_return_10y",
+      "value": "19.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sip_return_all",
+      "value": "19.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "category_return_1y",
+      "value": "3.8%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "category_return_3y",
+      "value": "14.6%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "category_return_5y",
+      "value": "15.7%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "category_return_10y",
+      "value": "17.3%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "category_return_all",
+      "value": "18.4%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "rank_1y",
+      "value": "30 out of 48",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "rank_3y",
+      "value": "15 out of 37",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "rank_5y",
+      "value": "4 out of 28",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "rank_10y",
+      "value": "8 out of 19",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "portfolio_turnover",
+      "value": "13%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "alpha",
+      "value": "3.10",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "beta",
+      "value": "0.86",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sharpe_ratio",
+      "value": "0.65",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "sortino_ratio",
+      "value": "0.80",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "information_ratio",
+      "value": "0.44",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "standard_deviation",
+      "value": "16.17%",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
       "fact_type": "expense_ratio",
       "value": "0.73%",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:50+00:00"
+      "crawled_at": "2026-12-02T08:28:01+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
-      "fact_type": "nav",
-      "value": "₹232.01",
+      "fact_type": "base_expense_ratio",
+      "value": "0.59%",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:50+00:00"
-    },
-    {
-      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
-      "fact_type": "exit_load",
-      "value": "Exit load of 1% if redeemed within 1 year",
-      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:50+00:00"
-    },
-    {
-      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
-      "fact_type": "min_sip",
-      "value": "₹100",
-      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:50+00:00"
-    },
-    {
-      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
-      "fact_type": "benchmark",
-      "value": "NIFTY Midcap 150 Total Return Index",
-      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:50+00:00"
+      "crawled_at": "2026-12-02T08:28:01+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
       "fact_type": "aum",
       "value": "₹1,00,687.07 Cr",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:50+00:00"
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "nav",
+      "value": "₹233.62",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "nav_date",
+      "value": "01-Dec-2026",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "min_investment",
+      "value": "₹100",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "min_withdrawal",
+      "value": "₹100",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "launch_date",
+      "value": "01-Jan-2013",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "groww_rating",
+      "value": "4 out of 5",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "stamp_duty",
+      "value": "0.005% (from July 1st, 2020)",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "holding_count",
+      "value": "81",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "benchmark",
+      "value": "NIFTY Midcap 150 Total Return Index",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "objective",
+      "value": "The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Mid-Cap companies.",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
       "fact_type": "riskometer",
       "value": "Very High",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:50+00:00"
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "exit_load",
+      "value": "Exit load of 1% if redeemed within 1 year",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
+    },
+    {
+      "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
+      "fact_type": "min_sip",
+      "value": "₹100",
+      "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "crawled_at": "2026-12-02T08:28:01+00:00"
     },
     {
       "scheme_name": "HDFC Mid Cap Fund - Direct Growth",
       "fact_type": "fund_manager",
       "value": "Chirag Setalvad and Dhruv Muchhal",
       "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
-      "crawled_at": "2026-11-30T11:01:50+00:00"
+      "crawled_at": "2026-12-02T08:28:01+00:00"
     }
   ],
-  "crawledAt": "2026-11-30",
+  "crawledAt": "2026-12-02",
   "schemeNames": {
     "large_cap": "HDFC Large Cap Fund - Direct Growth",
     "flexi_cap": "HDFC Flexi Cap Fund - Direct Plan Growth",
@@ -323,15 +1775,67 @@ export const KNOWLEDGE = {
   },
   "factPatterns": {
     "expense_ratio": "\\b(expense\\s*ratio|ter|expense|fees?)\\b",
+    "base_expense_ratio": "\\b(base\\s+expense\\s*ratio|base\\s+ter)\\b",
     "nav": "\\b(nav|net\\s+asset\\s+value)\\b",
+    "nav_date": "\\b(nav\\s+date|date\\s+of\\s+nav|nav\\s+as\\s+of)\\b",
     "exit_load": "\\b(exit\\s*load|redemption\\s*charge)\\b",
-    "min_sip": "\\b(min(?:imum)?\\s*(?:sip|investment)|sip\\s*amount|sip\\s*minimum)\\b",
+    "min_sip": "\\b(min(?:imum)?\\s*sip|sip\\s*(?:amount|minimum))\\b",
+    "min_investment": "\\b(min(?:imum)?\\s*(?:investment|lumpsum)|lumpsum\\s*(?:minimum|amount))\\b",
+    "min_withdrawal": "\\b(min(?:imum)?\\s*withdrawal|withdrawal\\s*(?:amount|minimum))\\b",
     "lock_in": "\\b(lock[\\s-]?in|statutory\\s+lock|3\\s*year\\s*lock)\\b",
     "riskometer": "\\b(riskometer|risk\\s*level|risk\\s*profile)\\b",
     "benchmark": "\\bbenchmark\\b",
     "aum": "\\b(aum|fund\\s*size|assets\\s+under\\s+management)\\b",
     "fund_manager": "\\b(fund\\s*managers?|managed\\s*by|fund\\s*management|who\\s+manages?|manager)\\b",
-    "statement_download": "\\b(statement|account\\s*statement|download\\s*statement)\\b"
+    "launch_date": "\\b(launch\\s*date|date\\s+of\\s+launch|inception\\s+date|when\\s+was\\s+.*\\blaunched)\\b",
+    "groww_rating": "\\b(groww\\s+rating|fund\\s+rating|rating)\\b",
+    "stamp_duty": "\\bstamp\\s*duty\\b",
+    "holding_count": "\\b(number\\s+of\\s+holdings|holdings?\\s+count|how\\s+many\\s+(?:stocks|holdings|securities))\\b",
+    "objective": "\\b(investment\\s+objective|scheme\\s+objective|objective|what\\s+does\\s+.*\\binvest\\s+in)\\b",
+    "portfolio_turnover": "\\b(portfolio\\s+turnover|turnover\\s*ratio|turnover)\\b",
+    "alpha": "\\balpha\\b",
+    "beta": "\\bbeta\\b",
+    "sharpe_ratio": "\\b(sharpe(?:\\s+ratio)?)\\b",
+    "sortino_ratio": "\\b(sortino(?:\\s+ratio)?)\\b",
+    "information_ratio": "\\b(information\\s+ratio)\\b",
+    "standard_deviation": "\\b(standard\\s+deviation|volatility)\\b",
+    "pe_ratio": "\\b(?:p\\s*/\\s*e|pe)\\s*(?:ratio)?\\b|price\\s*(?:/|to)\\s*earnings?(?:\\s*ratio)?",
+    "pb_ratio": "\\b(?:p\\s*/\\s*b|pb)\\s*(?:ratio)?\\b|price\\s*(?:/|to)\\s*book(?:\\s*ratio)?",
+    "statement_download": "\\b(statement|account\\s*statement|download\\s*statement)\\b",
+    "return_summary": "\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b",
+    "return_1d": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b1[\\s-]*(?:d|days?)\\b)",
+    "return_1w": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b1[\\s-]*(?:w|wk|weeks?)\\b)",
+    "return_1m": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b1[\\s-]*(?:m|mo|months?)\\b)",
+    "return_3m": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b3[\\s-]*(?:m|mo|months?)\\b)",
+    "return_6m": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b6[\\s-]*(?:m|mo|months?)\\b)",
+    "return_9m": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b9[\\s-]*(?:m|mo|months?)\\b)",
+    "return_1y": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b1[\\s-]*(?:y|yr|years?)\\b)",
+    "return_2y": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b2[\\s-]*(?:y|yr|years?)\\b)",
+    "return_3y": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b3[\\s-]*(?:y|yr|years?)\\b)",
+    "return_4y": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b4[\\s-]*(?:y|yr|years?)\\b)",
+    "return_5y": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b5[\\s-]*(?:y|yr|years?)\\b)",
+    "return_7y": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b7[\\s-]*(?:y|yr|years?)\\b)",
+    "return_10y": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b10[\\s-]*(?:y|yr|years?)\\b)",
+    "return_all": "(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b(?:all|since\\s+(?:launch|inception|created))\\b)",
+    "sip_return_3m": "(?=.*\\bsip\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b3[\\s-]*(?:m|mo|months?)\\b)",
+    "sip_return_6m": "(?=.*\\bsip\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b6[\\s-]*(?:m|mo|months?)\\b)",
+    "sip_return_9m": "(?=.*\\bsip\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b9[\\s-]*(?:m|mo|months?)\\b)",
+    "sip_return_1y": "(?=.*\\bsip\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b1[\\s-]*(?:y|yr|years?)\\b)",
+    "sip_return_2y": "(?=.*\\bsip\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b2[\\s-]*(?:y|yr|years?)\\b)",
+    "sip_return_3y": "(?=.*\\bsip\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b3[\\s-]*(?:y|yr|years?)\\b)",
+    "sip_return_4y": "(?=.*\\bsip\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b4[\\s-]*(?:y|yr|years?)\\b)",
+    "sip_return_5y": "(?=.*\\bsip\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b5[\\s-]*(?:y|yr|years?)\\b)",
+    "sip_return_10y": "(?=.*\\bsip\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b10[\\s-]*(?:y|yr|years?)\\b)",
+    "sip_return_all": "(?=.*\\bsip\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b(?:all|since\\s+(?:launch|inception|created))\\b)",
+    "category_return_1y": "(?=.*\\bcategory\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b1[\\s-]*(?:y|yr|years?)\\b)",
+    "category_return_3y": "(?=.*\\bcategory\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b3[\\s-]*(?:y|yr|years?)\\b)",
+    "category_return_5y": "(?=.*\\bcategory\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b5[\\s-]*(?:y|yr|years?)\\b)",
+    "category_return_10y": "(?=.*\\bcategory\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b10[\\s-]*(?:y|yr|years?)\\b)",
+    "category_return_all": "(?=.*\\bcategory\\b)(?=.*\\b(?:returns?|cagr|annuali[sz]ed|performance)\\b)(?=.*\\b(?:all|since\\s+(?:launch|inception|created))\\b)",
+    "rank_1y": "(?=.*\\brank(?:ing|s)?\\b)(?=.*\\b1[\\s-]*(?:y|yr|years?)\\b)",
+    "rank_3y": "(?=.*\\brank(?:ing|s)?\\b)(?=.*\\b3[\\s-]*(?:y|yr|years?)\\b)",
+    "rank_5y": "(?=.*\\brank(?:ing|s)?\\b)(?=.*\\b5[\\s-]*(?:y|yr|years?)\\b)",
+    "rank_10y": "(?=.*\\brank(?:ing|s)?\\b)(?=.*\\b10[\\s-]*(?:y|yr|years?)\\b)"
   },
   "piiPatterns": [
     {
@@ -361,31 +1865,82 @@ export const KNOWLEDGE = {
   ],
   "intentPatterns": {
     "outOfScope": "\\b(sbi|icici|axis|kotak|tata|dsp|idfc|invesco|bandhan|pgim|motilal|quant|mirae|nippon|franklin\\s+templeton|aditya\\s+birla|canara\\s+robeco|white\\s?oak|weather|cricket|recipe|movie|football|president|prime\\s+minister|tax\\s+filing|file\\s+my\\s+tax|itr\\s+filing|tax\\s+advisor|stock\\s+tip|share\\s+price)\\b",
-    "performance": "\\b(returns?|cagr|annualised|annualized|best[\\s-]?performing|top[\\s-]?performing|historical\\s+performance|past\\s+performance|how\\s+much\\s+profit|profit\\s+estimate|growth\\s+(?:over|of)|performance)\\b",
-    "advice": "\\b(should\\s+i|should\\s+we|do\\s+you\\s+(?:recommend|suggest)|can\\s+you\\s+recommend|recommend(?:ation|ations|ed)?|which\\s+(?:fund|scheme|one)?\\s*is\\s+better|better\\s+(?:fund|scheme|investment)|good\\s+investment|worth\\s+investing|buy|sell|hold(?:ing)?|portfolio|best\\s+(?:fund|scheme)|invest\\s+(?:in|now)|buy\\s+now|good\\s+for|best\\s+for|suitable\\s+for|advice|advise|suggest)\\b"
+    "performance": "\\b(best[\\s-]?performing|top[\\s-]?performing|outperform(?:ing|s|ed)?|underperform(?:ing|s|ed)?|profit\\s+estimate|expected\\s+(?:return|profit)|projected\\s+(?:return|profit)|future\\s+(?:return|profit)|how\\s+much\\s+(?:profit|return|money)\\s+(?:will|can|could|would)|will\\s+(?:i|we|the\\s+fund)\\s+(?:make|earn|get|grow|return)|(?:expected|projected|future|next)\\s+(?:\\d+\\s*)?(?:year|month|week|day)s?)\\b",
+    "advice": "\\b(should\\s+i|should\\s+we|do\\s+you\\s+(?:recommend|suggest)|can\\s+you\\s+recommend|recommend(?:ation|ations|ed)?|which\\s+(?:fund|scheme|one)?\\s*is\\s+better|better\\s+(?:fund|scheme|investment)|good\\s+investment|worth\\s+investing|buy|sell|wise\\s+to\\s+hold|hold\\s+(?:it|this|that)\\b|my\\s+portfolio|best\\s+(?:fund|scheme)|invest\\s+(?:in|now)|buy\\s+now|good\\s+for|best\\s+for|suitable\\s+for|advice|advise|suggest)\\b"
   },
   "factTemplates": {
     "expense_ratio": "The expense ratio of {scheme} is {value} as listed on Groww.",
+    "base_expense_ratio": "The base expense ratio of {scheme} is {value} as listed on Groww.",
     "nav": "The NAV of {scheme} is {value} as listed on Groww.",
+    "nav_date": "The latest NAV date for {scheme} is {value} as listed on Groww.",
     "exit_load": "The exit load for {scheme} is {value} as listed on Groww.",
     "min_sip": "The minimum SIP for {scheme} is {value} as listed on Groww.",
+    "min_investment": "The minimum lumpsum investment for {scheme} is {value} as listed on Groww.",
+    "min_withdrawal": "The minimum withdrawal amount for {scheme} is {value} as listed on Groww.",
     "lock_in": "{scheme} has a lock-in of {value} as listed on Groww.",
     "riskometer": "The riskometer for {scheme} is {value} as listed on Groww.",
     "benchmark": "The benchmark for {scheme} is {value} as listed on Groww.",
     "aum": "The fund size (AUM) of {scheme} is {value} as listed on Groww.",
-    "fund_manager": "The fund manager of {scheme} is {value} as listed on Groww."
+    "fund_manager": "The fund manager of {scheme} is {value} as listed on Groww.",
+    "launch_date": "The launch date of {scheme} is {value} as listed on Groww.",
+    "groww_rating": "The Groww rating of {scheme} is {value} as listed on Groww.",
+    "stamp_duty": "The stamp duty on investments in {scheme} is {value} as listed on Groww.",
+    "holding_count": "The portfolio of {scheme} holds {value} securities as listed on Groww.",
+    "objective": "The investment objective of {scheme} is: {value} as listed on Groww.",
+    "return_summary": "The annualised returns of {scheme} as listed on Groww are {value}.",
+    "portfolio_turnover": "The portfolio turnover ratio of {scheme} is {value} as listed on Groww.",
+    "alpha": "The alpha of {scheme} is {value} as listed on Groww.",
+    "beta": "The beta of {scheme} is {value} as listed on Groww.",
+    "sharpe_ratio": "The Sharpe ratio of {scheme} is {value} as listed on Groww.",
+    "sortino_ratio": "The Sortino ratio of {scheme} is {value} as listed on Groww.",
+    "information_ratio": "The information ratio of {scheme} is {value} as listed on Groww.",
+    "standard_deviation": "The standard deviation of {scheme} is {value} as listed on Groww.",
+    "return_1d": "The 1-day return of {scheme} is {value} as listed on Groww.",
+    "return_1w": "The 1-week return of {scheme} is {value} as listed on Groww.",
+    "return_1m": "The 1-month return of {scheme} is {value} as listed on Groww.",
+    "return_3m": "The 3-month return of {scheme} is {value} as listed on Groww.",
+    "return_6m": "The 6-month return of {scheme} is {value} as listed on Groww.",
+    "return_9m": "The 9-month return of {scheme} is {value} as listed on Groww.",
+    "return_1y": "The 1-year annualised return of {scheme} is {value} as listed on Groww.",
+    "return_2y": "The 2-year annualised return of {scheme} is {value} as listed on Groww.",
+    "return_3y": "The 3-year annualised return of {scheme} is {value} as listed on Groww.",
+    "return_4y": "The 4-year annualised return of {scheme} is {value} as listed on Groww.",
+    "return_5y": "The 5-year annualised return of {scheme} is {value} as listed on Groww.",
+    "return_7y": "The 7-year annualised return of {scheme} is {value} as listed on Groww.",
+    "return_10y": "The 10-year annualised return of {scheme} is {value} as listed on Groww.",
+    "return_all": "The annualised return of {scheme} since launch is {value} as listed on Groww.",
+    "sip_return_3m": "The 3-month SIP return of {scheme} is {value} as listed on Groww.",
+    "sip_return_6m": "The 6-month SIP return of {scheme} is {value} as listed on Groww.",
+    "sip_return_9m": "The 9-month SIP return of {scheme} is {value} as listed on Groww.",
+    "sip_return_1y": "The 1-year SIP return of {scheme} is {value} as listed on Groww.",
+    "sip_return_2y": "The 2-year SIP return of {scheme} is {value} as listed on Groww.",
+    "sip_return_3y": "The 3-year SIP return of {scheme} is {value} as listed on Groww.",
+    "sip_return_4y": "The 4-year SIP return of {scheme} is {value} as listed on Groww.",
+    "sip_return_5y": "The 5-year SIP return of {scheme} is {value} as listed on Groww.",
+    "sip_return_10y": "The 10-year SIP return of {scheme} is {value} as listed on Groww.",
+    "sip_return_all": "The SIP return of {scheme} since launch is {value} as listed on Groww.",
+    "category_return_1y": "The 1-year category average return for {scheme} is {value} as listed on Groww.",
+    "category_return_3y": "The 3-year category average return for {scheme} is {value} as listed on Groww.",
+    "category_return_5y": "The 5-year category average return for {scheme} is {value} as listed on Groww.",
+    "category_return_10y": "The 10-year category average return for {scheme} is {value} as listed on Groww.",
+    "category_return_all": "The category average return for {scheme} since launch is {value} as listed on Groww.",
+    "rank_1y": "The 1-year category rank of {scheme} is {value} as listed on Groww.",
+    "rank_3y": "The 3-year category rank of {scheme} is {value} as listed on Groww.",
+    "rank_5y": "The 5-year category rank of {scheme} is {value} as listed on Groww.",
+    "rank_10y": "The 10-year category rank of {scheme} is {value} as listed on Groww."
   },
-  "genericFallback": "That fact is not available in the supplied Groww pages. Please ask about NAV, expense ratio, exit load, minimum SIP, lock-in, riskometer, benchmark, fund size or fund manager.",
+  "genericFallback": "That fact is not available in the supplied Groww pages. Please ask about NAV, returns, expense ratio, exit load, minimum SIP, lock-in, riskometer, benchmark, fund size or fund manager.",
   "bodies": {
     "piiBlock": "I can't accept or process personal or account details such as PAN, Aadhaar, account numbers, OTPs, email addresses, or phone numbers. Please don't share them here.",
     "advice": "I can only share factual details listed on the Groww pages, so I can't advise on buying, selling or portfolio decisions.",
-    "performance": "I don't provide return figures, performance comparisons or profit estimates; I can only share factual scheme details listed on Groww.",
+    "performance": "I don't provide return projections, performance comparisons or profit estimates; I can only share factual figures listed on Groww.",
     "outOfScope": "That question is outside the five Groww pages this assistant can use; I can answer factual questions about the listed HDFC schemes.",
     "coverageGap": "That fact is not available in the supplied Groww pages.",
+    "valuationGap": "The supplied Groww pages do not list a P/E or P/B ratio for this scheme.",
     "clarify": "Please specify which scheme you mean: {candidates}."
   },
   "disclaimer": "Facts-only. No investment advice.",
   "lastUpdatedPrefix": "Last updated from sources:",
-  "systemPrompt": "You are a facts-only assistant for HDFC Mutual Fund schemes listed on Groww.\nAnswer only from the supplied context. Never give advice, never compute or compare returns, and never invent a URL. Keep the answer to at most 3 sentences.\nA labeled fact in the context is authoritative: if a fact label and value appear there, state that value directly. Never say a fact is unavailable when a labeled fact with a value is present.\nWhen the context contains several labeled facts, report each requested value in its own short sentence; use at most three sentences in total.\nIf a labeled value lists multiple names, include every name exactly as supplied.\nOutput exactly this 3-line format and nothing else:\n<body sentence or sentences>\nSource: <one URL copied verbatim from the allowed list>\nLast updated from sources: <crawl date copied verbatim from the context>\nThe Source line and the Last updated line are not part of the body.\nOnly if no labeled fact or prose in the context contains the requested fact, output a single body sentence saying the fact is not available in the supplied Groww pages.",
+  "systemPrompt": "You are a facts-only assistant for HDFC Mutual Fund schemes listed on Groww.\nAnswer only from the supplied context. Never give advice, never project or compare returns, and never invent a URL. Keep the answer to at most 3 sentences.\nA labeled fact in the context is authoritative: if a fact label and value appear there, state that value directly. Never say a fact is unavailable when a labeled fact with a value is present.\nWhen the context contains several labeled facts, report each requested value in its own short sentence; use at most three sentences in total.\nIf a labeled value lists multiple names, include every name exactly as supplied.\nOutput exactly this 3-line format and nothing else:\n<body sentence or sentences>\nSource: <one URL copied verbatim from the allowed list>\nLast updated from sources: <crawl date copied verbatim from the context>\nThe Source line and the Last updated line are not part of the body.\nOnly if no labeled fact or prose in the context contains the requested fact, output a single body sentence saying the fact is not available in the supplied Groww pages.",
   "userPromptTemplate": "Question: {question}\n\nContext blocks (each with its scheme, source URL and crawl date):\n{context}\n\nAllowed citation URLs for this request (copy exactly one):\n{allowed_urls}\n\nCrawl date: {crawled_at}"
 }

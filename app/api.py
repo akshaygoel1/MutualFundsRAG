@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from app.guardrails import classify, detect_pii, redact, safe_answer
 from app.router import parse_query
 from app.trace import get_trace, new_request_id, store_trace
+from config.prompts import VALUATION_GAP_BODY
 from config.settings import APP_VERSION, get_settings
 from pipeline import stage3_embed, stage4_retrieve, stage5_generate
 from pipeline.artifacts import AnswerOut, HealthOut, TraceOut
@@ -114,11 +115,16 @@ def chat(payload: QuestionRequest) -> AnswerOut:
                         or retrieval.coverage_gap
                         or not retrieval.chunks
                     ):
+                        valuation_gap = any(
+                            fact_type in retrieval.fact_types
+                            for fact_type in ("pe_ratio", "pb_ratio")
+                        )
                         answer = safe_answer(
                             "coverage_gap",
                             settings,
                             request_id=request_id,
                             retrieval=retrieval,
+                            body=VALUATION_GAP_BODY if valuation_gap else None,
                         )
                     else:
                         # [5] Grounded generation is the only Groq-touching path.

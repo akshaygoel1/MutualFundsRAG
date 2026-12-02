@@ -51,14 +51,85 @@ SCHEME_ALIASES: dict[str, str] = {
     "fund house": "amc_overview",
 }
 
+RETURN_WORD = r"(?:returns?|cagr|annuali[sz]ed|performance)"
+RETURN_PERIODS = (
+    "1d",
+    "1w",
+    "1m",
+    "3m",
+    "6m",
+    "9m",
+    "1y",
+    "2y",
+    "3y",
+    "4y",
+    "5y",
+    "7y",
+    "10y",
+    "all",
+)
+SIP_RETURN_PERIODS = ("3m", "6m", "9m", "1y", "2y", "3y", "4y", "5y", "10y", "all")
+CATEGORY_RETURN_PERIODS = ("1y", "3y", "5y", "10y", "all")
+RANK_PERIODS = ("1y", "3y", "5y", "10y")
+
+
+def _period_token(period: str) -> str:
+    if period == "all":
+        return r"(?:all|since\s+(?:launch|inception|created))"
+    number, unit = period[:-1], period[-1]
+    if unit == "y":
+        return rf"{number}[\s-]*(?:y|yr|years?)"
+    if unit == "m":
+        return rf"{number}[\s-]*(?:m|mo|months?)"
+    if unit == "w":
+        return rf"{number}[\s-]*(?:w|wk|weeks?)"
+    return rf"{number}[\s-]*(?:d|days?)"
+
+
+def _all_of(*parts: str) -> re.Pattern[str]:
+    """Compile a pattern that requires every token to appear in the question."""
+    return re.compile(
+        "".join(rf"(?=.*\b{part}\b)" for part in parts), re.IGNORECASE
+    )
+
+
+def _return_pattern(period: str) -> re.Pattern[str]:
+    return _all_of(RETURN_WORD, _period_token(period))
+
+
+def _sip_return_pattern(period: str) -> re.Pattern[str]:
+    return _all_of("sip", RETURN_WORD, _period_token(period))
+
+
+def _category_return_pattern(period: str) -> re.Pattern[str]:
+    return _all_of("category", RETURN_WORD, _period_token(period))
+
+
+def _rank_pattern(period: str) -> re.Pattern[str]:
+    return _all_of(r"rank(?:ing|s)?", _period_token(period))
+
+
 FACT_PATTERNS: dict[str, re.Pattern[str]] = {
     "expense_ratio": re.compile(
         r"\b(expense\s*ratio|ter|expense|fees?)\b", re.IGNORECASE
     ),
+    "base_expense_ratio": re.compile(
+        r"\b(base\s+expense\s*ratio|base\s+ter)\b", re.IGNORECASE
+    ),
     "nav": re.compile(r"\b(nav|net\s+asset\s+value)\b", re.IGNORECASE),
+    "nav_date": re.compile(
+        r"\b(nav\s+date|date\s+of\s+nav|nav\s+as\s+of)\b", re.IGNORECASE
+    ),
     "exit_load": re.compile(r"\b(exit\s*load|redemption\s*charge)\b", re.IGNORECASE),
     "min_sip": re.compile(
-        r"\b(min(?:imum)?\s*(?:sip|investment)|sip\s*amount|sip\s*minimum)\b",
+        r"\b(min(?:imum)?\s*sip|sip\s*(?:amount|minimum))\b", re.IGNORECASE
+    ),
+    "min_investment": re.compile(
+        r"\b(min(?:imum)?\s*(?:investment|lumpsum)|lumpsum\s*(?:minimum|amount))\b",
+        re.IGNORECASE,
+    ),
+    "min_withdrawal": re.compile(
+        r"\b(min(?:imum)?\s*withdrawal|withdrawal\s*(?:amount|minimum))\b",
         re.IGNORECASE,
     ),
     "lock_in": re.compile(
@@ -73,9 +144,55 @@ FACT_PATTERNS: dict[str, re.Pattern[str]] = {
         r"\b(fund\s*managers?|managed\s*by|fund\s*management|who\s+manages?|manager)\b",
         re.IGNORECASE,
     ),
+    "launch_date": re.compile(
+        r"\b(launch\s*date|date\s+of\s+launch|inception\s+date|when\s+was\s+.*\blaunched)\b",
+        re.IGNORECASE,
+    ),
+    "groww_rating": re.compile(
+        r"\b(groww\s+rating|fund\s+rating|rating)\b", re.IGNORECASE
+    ),
+    "stamp_duty": re.compile(r"\bstamp\s*duty\b", re.IGNORECASE),
+    "holding_count": re.compile(
+        r"\b(number\s+of\s+holdings|holdings?\s+count|how\s+many\s+(?:stocks|holdings|securities))\b",
+        re.IGNORECASE,
+    ),
+    "objective": re.compile(
+        r"\b(investment\s+objective|scheme\s+objective|objective|what\s+does\s+.*\binvest\s+in)\b",
+        re.IGNORECASE,
+    ),
+    "portfolio_turnover": re.compile(
+        r"\b(portfolio\s+turnover|turnover\s*ratio|turnover)\b", re.IGNORECASE
+    ),
+    "alpha": re.compile(r"\balpha\b", re.IGNORECASE),
+    "beta": re.compile(r"\bbeta\b", re.IGNORECASE),
+    "sharpe_ratio": re.compile(r"\b(sharpe(?:\s+ratio)?)\b", re.IGNORECASE),
+    "sortino_ratio": re.compile(r"\b(sortino(?:\s+ratio)?)\b", re.IGNORECASE),
+    "information_ratio": re.compile(r"\b(information\s+ratio)\b", re.IGNORECASE),
+    "standard_deviation": re.compile(
+        r"\b(standard\s+deviation|volatility)\b", re.IGNORECASE
+    ),
+    "pe_ratio": re.compile(
+        r"\b(?:p\s*/\s*e|pe)\s*(?:ratio)?\b|price\s*(?:/|to)\s*earnings?(?:\s*ratio)?",
+        re.IGNORECASE,
+    ),
+    "pb_ratio": re.compile(
+        r"\b(?:p\s*/\s*b|pb)\s*(?:ratio)?\b|price\s*(?:/|to)\s*book(?:\s*ratio)?",
+        re.IGNORECASE,
+    ),
     "statement_download": re.compile(
         r"\b(statement|account\s*statement|download\s*statement)\b", re.IGNORECASE
     ),
+    "return_summary": re.compile(rf"\b{RETURN_WORD}\b", re.IGNORECASE),
+    **{f"return_{period}": _return_pattern(period) for period in RETURN_PERIODS},
+    **{
+        f"sip_return_{period}": _sip_return_pattern(period)
+        for period in SIP_RETURN_PERIODS
+    },
+    **{
+        f"category_return_{period}": _category_return_pattern(period)
+        for period in CATEGORY_RETURN_PERIODS
+    },
+    **{f"rank_{period}": _rank_pattern(period) for period in RANK_PERIODS},
 }
 
 
@@ -102,11 +219,53 @@ def _detect_schemes(question: str) -> list[tuple[str, str]]:
 
 def _detect_facts(question: str) -> list[str]:
     """Return every requested fact slot, in the order defined by FACT_PATTERNS."""
-    return [
+    facts = [
         fact_type
         for fact_type, pattern in FACT_PATTERNS.items()
         if pattern.search(question)
     ]
+
+    # A generic "returns" slot is only used when no period-specific slot matched.
+    specific_returns = [
+        fact_type
+        for fact_type in facts
+        if fact_type != "return_summary"
+        and fact_type.startswith(
+            ("return_", "sip_return_", "category_return_", "rank_")
+        )
+    ]
+    if specific_returns:
+        facts = [fact_type for fact_type in facts if fact_type != "return_summary"]
+
+    # "SIP 3Y return" / "category 3Y return" / "3Y rank" should not also emit
+    # the plain fund-return slot for the same period.
+    special_returns = [
+        fact_type
+        for fact_type in facts
+        if fact_type.startswith(("sip_return_", "category_return_", "rank_"))
+    ]
+    if special_returns:
+        periods = {fact_type.rsplit("_", 1)[-1] for fact_type in special_returns}
+        facts = [
+            fact_type
+            for fact_type in facts
+            if not (
+                fact_type.startswith("return_")
+                and fact_type != "return_summary"
+                and fact_type.rsplit("_", 1)[-1] in periods
+            )
+        ]
+
+    # "Base expense ratio" is not the same slot as the headline expense ratio.
+    if "base_expense_ratio" in facts and "expense_ratio" in facts:
+        facts.remove("expense_ratio")
+    # "NAV date" is not the NAV value.
+    if "nav_date" in facts and "nav" in facts:
+        facts.remove("nav")
+    # "Risk rating" is the riskometer, not Groww's star rating.
+    if "riskometer" in facts and "groww_rating" in facts:
+        facts.remove("groww_rating")
+    return facts
 
 
 def _detect_fact(question: str) -> str | None:

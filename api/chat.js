@@ -61,9 +61,49 @@ function parseQuery(question) {
 }
 
 function detectFacts(question) {
-  return Object.entries(FACT_RES)
+  const facts = Object.entries(FACT_RES)
     .filter(([, pattern]) => pattern.test(question))
     .map(([factType]) => factType)
+
+  // A generic "returns" slot is only used when no period-specific slot matched.
+  const specificReturns = facts.filter(
+    (factType) =>
+      factType !== 'return_summary' &&
+      /^(return_|sip_return_|category_return_|rank_)/.test(factType),
+  )
+  let chosen = specificReturns.length
+    ? facts.filter((factType) => factType !== 'return_summary')
+    : facts
+
+  // "SIP 3Y return" / "category 3Y return" / "3Y rank" should not also emit
+  // the plain fund-return slot for the same period.
+  const specialReturns = chosen.filter((factType) =>
+    /^(sip_return_|category_return_|rank_)/.test(factType),
+  )
+  if (specialReturns.length) {
+    const periods = new Set(
+      specialReturns.map((factType) => factType.split('_').pop()),
+    )
+    chosen = chosen.filter(
+      (factType) =>
+        !(
+          factType.startsWith('return_') &&
+          factType !== 'return_summary' &&
+          periods.has(factType.split('_').pop())
+        ),
+    )
+  }
+
+  if (chosen.includes('base_expense_ratio')) {
+    chosen = chosen.filter((factType) => factType !== 'expense_ratio')
+  }
+  if (chosen.includes('nav_date')) {
+    chosen = chosen.filter((factType) => factType !== 'nav')
+  }
+  if (chosen.includes('riskometer')) {
+    chosen = chosen.filter((factType) => factType !== 'groww_rating')
+  }
+  return chosen
 }
 
 function makeAnswer({ type, body, source, trace }) {
@@ -285,6 +325,20 @@ export default async function handler(req, res) {
   const scheme = plan.schemes[0] || null
   const factTypes = plan.factTypes
   const schemeName = scheme ? K.schemeNames[scheme] : null
+
+  // [3b] Groww's scheme payload has no P/E or P/B value. Do not let a prose
+  // FAQ that explains the formula masquerade as the answer.
+  if (factTypes.some((factType) => factType === 'pe_ratio' || factType === 'pb_ratio')) {
+    res.status(200).json(
+      guardrailAnswer(
+        requestId,
+        'coverage_gap',
+        K.bodies.valuationGap,
+        'valuation_not_listed',
+      ),
+    )
+    return
+  }
   const source = scheme
     ? K.sources.find((item) => item.role === scheme) || amcSource
     : amcSource

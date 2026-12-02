@@ -50,8 +50,8 @@ CSV_FIELDS = [
 def load_items() -> list[dict[str, Any]]:
     payload = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
     items = payload["items"]
-    if len(items) != 30:
-        raise ValueError(f"Expected 30 golden questions, found {len(items)}")
+    if len(items) < 30:
+        raise ValueError(f"Expected at least 30 golden questions, found {len(items)}")
     return items
 
 

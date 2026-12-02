@@ -56,16 +56,20 @@ OUT_OF_SCOPE_RE = re.compile(
     re.IGNORECASE,
 )
 PERFORMANCE_RE = re.compile(
-    r"\b(returns?|cagr|annualised|annualized|best[\s-]?performing|"
-    r"top[\s-]?performing|historical\s+performance|past\s+performance|"
-    r"how\s+much\s+profit|profit\s+estimate|growth\s+(?:over|of)|performance)\b",
+    r"\b(best[\s-]?performing|top[\s-]?performing|outperform(?:ing|s|ed)?|"
+    r"underperform(?:ing|s|ed)?|profit\s+estimate|expected\s+(?:return|profit)|"
+    r"projected\s+(?:return|profit)|future\s+(?:return|profit)|"
+    r"how\s+much\s+(?:profit|return|money)\s+(?:will|can|could|would)|"
+    r"will\s+(?:i|we|the\s+fund)\s+(?:make|earn|get|grow|return)|"
+    r"(?:expected|projected|future|next)\s+(?:\d+\s*)?(?:year|month|week|day)s?)\b",
     re.IGNORECASE,
 )
 ADVICE_RE = re.compile(
     r"\b(should\s+i|should\s+we|do\s+you\s+(?:recommend|suggest)|"
     r"can\s+you\s+recommend|recommend(?:ation|ations|ed)?|"
     r"which\s+(?:fund|scheme|one)?\s*is\s+better|better\s+(?:fund|scheme|investment)|"
-    r"good\s+investment|worth\s+investing|buy|sell|hold(?:ing)?|portfolio|"
+    r"good\s+investment|worth\s+investing|buy|sell|wise\s+to\s+hold|"
+    r"hold\s+(?:it|this|that)\b|my\s+portfolio|"
     r"best\s+(?:fund|scheme)|invest\s+(?:in|now)|buy\s+now|good\s+for|"
     r"best\s+for|suitable\s+for|advice|advise|suggest)\b",
     re.IGNORECASE,
@@ -120,11 +124,14 @@ def safe_answer(
     candidates: list[str] | None = None,
     retrieval: RetrievalResult | None = None,
     reason: str | None = None,
+    body: str | None = None,
 ) -> AnswerOut:
     """Build a zero-LLM refusal with no source, since no question was answered."""
     settings = settings or get_settings()
 
-    if kind == "clarify":
+    if body is not None:
+        answer = body
+    elif kind == "clarify":
         names = ", ".join(candidates or []) or "the available HDFC schemes"
         answer = CLARIFY_BODY.format(candidates=names)
     else:

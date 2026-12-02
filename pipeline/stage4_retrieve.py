@@ -16,6 +16,10 @@ from config.settings import Settings, get_settings
 from pipeline import stage3_embed
 from pipeline.artifacts import RetrievedChunk, slugify
 
+# Groww does not expose these valuation ratios in the scheme payload. A prose
+# chunk that merely explains the formula must not be mistaken for the value.
+NO_DATA_FACT_TYPES = {"pe_ratio", "pb_ratio"}
+
 
 class RetrievalResult(BaseModel):
     scheme: str | None = None
@@ -193,6 +197,12 @@ def search(
         for hit in (lookup_fact(plan.scheme, fact_type, settings) for fact_type in fact_types)
         if hit is not None
     ]
+    if any(fact_type in NO_DATA_FACT_TYPES for fact_type in fact_types) and not any(
+        hit.fact_type in NO_DATA_FACT_TYPES for hit in fact_hits
+    ):
+        result.chunks = []
+        result.coverage_gap = True
+        return result
     seen_ids = {hit.chunk_id for hit in fact_hits}
     chunks = fact_hits + [chunk for chunk in chunks if chunk.chunk_id not in seen_ids]
 

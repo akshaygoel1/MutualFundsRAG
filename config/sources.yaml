@@ -26,11 +26,63 @@ allowed_hosts: [groww.in]
 
 fact_types:
   - expense_ratio
+  - base_expense_ratio
   - nav
+  - nav_date
   - exit_load
   - min_sip
+  - min_investment
+  - min_withdrawal
   - lock_in
   - riskometer
   - benchmark
   - aum
   - fund_manager
+  - launch_date
+  - groww_rating
+  - stamp_duty
+  - holding_count
+  - objective
+  - return_summary
+  - return_1d
+  - return_1w
+  - return_1m
+  - return_3m
+  - return_6m
+  - return_9m
+  - return_1y
+  - return_2y
+  - return_3y
+  - return_4y
+  - return_5y
+  - return_7y
+  - return_10y
+  - return_all
+  - sip_return_3m
+  - sip_return_6m
+  - sip_return_9m
+  - sip_return_1y
+  - sip_return_2y
+  - sip_return_3y
+  - sip_return_4y
+  - sip_return_5y
+  - sip_return_10y
+  - sip_return_all
+  - category_return_1y
+  - category_return_3y
+  - category_return_5y
+  - category_return_10y
+  - category_return_all
+  - rank_1y
+  - rank_3y
+  - rank_5y
+  - rank_10y
+  - portfolio_turnover
+  - alpha
+  - beta
+  - sharpe_ratio
+  - sortino_ratio
+  - information_ratio
+  - standard_deviation
+  - pe_ratio
+  - pb_ratio

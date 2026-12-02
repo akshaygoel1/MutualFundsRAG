@@ -7,6 +7,7 @@ internal links and never runs inside the web server.
 
 from __future__ import annotations
 
+import json
 import re
 import time
 from pathlib import Path
@@ -417,8 +418,275 @@ def _dom_facts(root: Any, role: str) -> dict[str, str]:
     return facts
 
 
+def _format_percent(value: Any, digits: int = 1) -> str | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return f"{number:.{digits}f}%"
+
+
+def _format_decimal(value: Any, digits: int = 2) -> str | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return f"{number:.{digits}f}"
+
+
+def _indian_group(whole: str) -> str:
+    """Group digits the way Groww prints rupee amounts (1,10,441)."""
+    if len(whole) <= 3:
+        return whole
+    head, tail = whole[:-3], whole[-3:]
+    groups: list[str] = []
+    while len(head) > 2:
+        groups.insert(0, head[-2:])
+        head = head[:-2]
+    if head:
+        groups.insert(0, head)
+    return ",".join(groups + [tail])
+
+
+def _format_rupees(value: Any) -> str | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    whole, _, fraction = f"{number:.2f}".partition(".")
+    grouped = _indian_group(whole)
+    if fraction == "00":
+        return f"₹{grouped}"
+    return f"₹{grouped}.{fraction}"
+
+
+def _format_inr_crore(value: Any) -> str | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    whole, _, fraction = f"{number:.2f}".partition(".")
+    return f"₹{_indian_group(whole)}.{fraction} Cr"
+
+
+def _join_phrases(parts: list[str]) -> str | None:
+    if not parts:
+        return None
+    if len(parts) == 1:
+        return parts[0]
+    return f"{', '.join(parts[:-1])} and {parts[-1]}"
+
+
+def _first_dict(value: Any) -> dict[str, Any]:
+    if isinstance(value, list) and value and isinstance(value[0], dict):
+        return value[0]
+    if isinstance(value, dict):
+        return value
+    return {}
+
+
+def _structured_facts(soup: Any, role: str) -> dict[str, str]:
+    """Read the return/metric fields Groww embeds in ``__NEXT_DATA__``.
+
+    The rendered page rounds these values (for example 3Y 16.9%) and the same
+    figures live in ``mfServerSideData.return_stats``. Using the structured
+    source keeps answers aligned with the visible table while also exposing
+    periods the table does not render as separate rows.
+    """
+    if role == "amc_overview":
+        return {}
+
+    script = soup.find("script", id="__NEXT_DATA__")
+    if script is None:
+        return {}
+    raw = script.string or script.get_text()
+    if not raw:
+        return {}
+    try:
+        payload = json.loads(raw)
+        data = payload["props"]["pageProps"]["mfServerSideData"]
+    except (KeyError, TypeError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+
+    facts: dict[str, str] = {}
+    returns = _first_dict(data.get("return_stats")) or _first_dict(
+        data.get("simple_return")
+    )
+
+    for period, key in (
+        ("1d", "return1d"),
+        ("1w", "return1w"),
+        ("1m", "return1m"),
+        ("3m", "return3m"),
+        ("6m", "return6m"),
+        ("9m", "return9m"),
+        ("1y", "return1y"),
+        ("2y", "return2y"),
+        ("3y", "return3y"),
+        ("4y", "return4y"),
+        ("5y", "return5y"),
+        ("7y", "return7y"),
+        ("10y", "return10y"),
+    ):
+        value = _format_percent(returns.get(key))
+        if value:
+            facts[f"return_{period}"] = value
+
+    since_launch = _format_percent(
+        returns.get("return_since_created") or returns.get("return_default")
+    )
+    if since_launch:
+        facts["return_all"] = since_launch
+
+    summary_parts = [
+        f"{_format_percent(returns.get(key))} over {label}"
+        for label, key in (
+            ("1 year", "return1y"),
+            ("3 years", "return3y"),
+            ("5 years", "return5y"),
+            ("10 years", "return10y"),
+        )
+        if _format_percent(returns.get(key))
+    ]
+    if since_launch:
+        summary_parts.append(f"{since_launch} since launch")
+    summary = _join_phrases(summary_parts)
+    if summary:
+        facts["return_summary"] = summary
+
+    sip = _first_dict(data.get("sip_return"))
+    for period, key in (
+        ("3m", "return3m"),
+        ("6m", "return6m"),
+        ("9m", "return9m"),
+        ("1y", "return1y"),
+        ("2y", "return2y"),
+        ("3y", "return3y"),
+        ("4y", "return4y"),
+        ("5y", "return5y"),
+        ("10y", "return10y"),
+    ):
+        value = _format_percent(sip.get(key))
+        if value:
+            facts[f"sip_return_{period}"] = value
+    sip_all = _format_percent(sip.get("return_since_created"))
+    if sip_all:
+        facts["sip_return_all"] = sip_all
+
+    for period, key in (
+        ("1y", "cat_return1y"),
+        ("3y", "cat_return3y"),
+        ("5y", "cat_return5y"),
+        ("10y", "cat_return10y"),
+    ):
+        value = _format_percent(returns.get(key))
+        if value:
+            facts[f"category_return_{period}"] = value
+    category_all = _format_percent(returns.get("cat_return_since_launch"))
+    if category_all:
+        facts["category_return_all"] = category_all
+
+    for period, rank_key, count_key in (
+        ("1y", "rank1yr", "rank_count1yr"),
+        ("3y", "rank3yr", "rank_count3yr"),
+        ("5y", "rank5yr", "rank_count5yr"),
+        ("10y", "rank10yr", "rank_count10yr"),
+    ):
+        rank = returns.get(rank_key)
+        if rank is None:
+            continue
+        count = returns.get(count_key)
+        facts[f"rank_{period}"] = (
+            f"{int(rank)} out of {int(count)}" if count else str(int(rank))
+        )
+
+    turnover = data.get("portfolio_turnover")
+    if turnover is not None:
+        facts["portfolio_turnover"] = f"{int(float(turnover))}%"
+    for fact_type, key, digits in (
+        ("alpha", "alpha", 2),
+        ("beta", "beta", 2),
+        ("sharpe_ratio", "sharpe_ratio", 2),
+        ("sortino_ratio", "sortino_ratio", 2),
+        ("information_ratio", "information_ratio", 2),
+    ):
+        value = _format_decimal(returns.get(key), digits)
+        if value:
+            facts[fact_type] = value
+    deviation = _format_percent(returns.get("standard_deviation"), 2)
+    if deviation:
+        facts["standard_deviation"] = deviation
+
+    expense = _format_percent(data.get("expense_ratio"), 2)
+    if expense:
+        facts["expense_ratio"] = expense
+    base_expense = _format_percent(data.get("base_expense_ratio"), 2)
+    if base_expense:
+        facts["base_expense_ratio"] = base_expense
+
+    aum = _format_inr_crore(data.get("aum"))
+    if aum:
+        facts["aum"] = aum
+    nav = _format_rupees(data.get("nav"))
+    if nav:
+        facts["nav"] = nav
+    nav_date = data.get("nav_date")
+    if nav_date:
+        facts["nav_date"] = str(nav_date)
+
+    minimum_investment = _format_rupees(data.get("min_investment_amount"))
+    if minimum_investment:
+        facts["min_investment"] = minimum_investment
+    minimum_withdrawal = _format_rupees(data.get("min_withdrawal"))
+    if minimum_withdrawal:
+        facts["min_withdrawal"] = minimum_withdrawal
+
+    launch_date = data.get("launch_date")
+    if launch_date:
+        facts["launch_date"] = str(launch_date)
+    rating = data.get("groww_rating")
+    if rating is not None:
+        facts["groww_rating"] = f"{int(float(rating))} out of 5"
+    stamp_duty = data.get("stamp_duty")
+    if stamp_duty:
+        facts["stamp_duty"] = str(stamp_duty)
+
+    holdings = data.get("holdings")
+    if isinstance(holdings, list) and holdings:
+        facts["holding_count"] = str(len(holdings))
+
+    benchmark = data.get("benchmark_name")
+    if benchmark:
+        facts["benchmark"] = str(benchmark)
+    description = data.get("description")
+    if description:
+        facts["objective"] = " ".join(str(description).split())
+
+    lock_in = data.get("lock_in")
+    if isinstance(lock_in, dict):
+        for unit in ("years", "months", "days"):
+            amount = lock_in.get(unit)
+            if amount:
+                singular = unit[:-1]
+                facts["lock_in"] = (
+                    f"{int(amount)} {singular}" if int(amount) == 1 else f"{int(amount)} {unit}"
+                )
+                break
+
+    risk = data.get("risk") or returns.get("risk")
+    if risk:
+        facts["riskometer"] = str(risk)
+
+    return facts
+
+
 def extract_facts(
-    blocks: list[dict[str, Any]], role: str, root: Any | None = None
+    blocks: list[dict[str, Any]],
+    role: str,
+    root: Any | None = None,
+    structured: dict[str, str] | None = None,
 ) -> tuple[dict[str, str], list[str]]:
     """Extract labeled facts by DOM proximity first, then text-line proximity.
 
@@ -427,7 +695,11 @@ def extract_facts(
     if role == "amc_overview":
         return {}, []
 
-    facts: dict[str, str] = _dom_facts(root, role) if root is not None else {}
+    facts: dict[str, str] = dict(structured or {})
+    if root is not None:
+        # DOM values are what the page actually displays (NAV rounding, manager
+        # cards, and so on), so they take precedence over the embedded payload.
+        facts.update(_dom_facts(root, role))
     lines = [block["text"] for block in blocks]
 
     for fact_type, label_pattern, value_pattern in FACT_RULES:
@@ -453,6 +725,8 @@ def extract(html: str, source: SourceSpec, crawled_at: str | None = None) -> Raw
     """Parse HTML into a RawPage with clean blocks, facts and disclaimers."""
     soup = BeautifulSoup(html, "lxml")
     title = soup.title.get_text(" ", strip=True) if soup.title else source.scheme_name
+    # Read the embedded payload before _content_root() decomposes <script> tags.
+    structured = _structured_facts(soup, source.role)
     root = _content_root(soup)
 
     blocks: list[dict[str, Any]] = []
@@ -495,7 +769,7 @@ def extract(html: str, source: SourceSpec, crawled_at: str | None = None) -> Raw
     # Facts may live in the page header (e.g. the risk pill), while answer
     # blocks come from <main>. Use the cleaned body only for fact extraction.
     fact_root = soup.body or soup
-    facts, gaps = extract_facts(blocks, source.role, fact_root)
+    facts, gaps = extract_facts(blocks, source.role, fact_root, structured)
     render_mode = "static"
     if source.role != "amc_overview" and len(gaps) == len(FACT_RULES):
         render_mode = "static_incomplete"

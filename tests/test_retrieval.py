@@ -86,6 +86,13 @@ def _seed_corpus(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Settings:
                     "benchmark": "NIFTY 500 Total Return Index",
                     "aum": "₹1,000 Cr",
                     "fund_manager": "Test Manager",
+                    "return_summary": "6.9% over 1 year, 16.9% over 3 years and 18.8% over 5 years",
+                    "return_3y": "16.9%",
+                    "return_5y": "18.8%",
+                    "sip_return_3y": "12.0%",
+                    "category_return_3y": "12.8%",
+                    "rank_3y": "7 out of 56",
+                    "portfolio_turnover": "29%",
                 },
             },
         )
@@ -113,6 +120,28 @@ def test_parse_query_resolves_slots_and_ambiguity() -> None:
     assert combined.scheme == "mid_cap"
     assert combined.fact_type == "nav"  # primary slot stays stable
     assert combined.fact_types == ("nav", "min_sip")
+
+    three_year = parse_query("What is the 3Y return of HDFC Flexi Cap?")
+    assert three_year.scheme == "flexi_cap"
+    assert three_year.fact_types == ("return_3y",)
+
+    five_year = parse_query("What is the 5 year return of HDFC Mid Cap?")
+    assert five_year.fact_types == ("return_5y",)
+
+    summary = parse_query("What are the returns of HDFC Flexi Cap?")
+    assert summary.fact_types == ("return_summary",)
+
+    sip = parse_query("What is the 3Y SIP return of HDFC Large Cap?")
+    assert sip.fact_types == ("sip_return_3y",)
+
+    category = parse_query("What is the category average 3Y return of HDFC ELSS?")
+    assert category.fact_types == ("category_return_3y",)
+
+    rank = parse_query("What is the 3Y category rank of HDFC Flexi Cap?")
+    assert rank.fact_types == ("rank_3y",)
+
+    valuation = parse_query("What is the P/E ratio of HDFC Flexi Cap?")
+    assert valuation.fact_types == ("pe_ratio",)
 
     for question in (
         "Fund manager of HDFC Mid Cap?",
@@ -183,6 +212,48 @@ def test_search_prepends_all_requested_facts(
     assert hits["nav"].text == "Nav: ₹232.01"
     assert hits["min_sip"].text == "Min Sip: ₹500"
     assert result.chunks[:2] == [hits["nav"], hits["min_sip"]]
+
+
+def test_search_prepends_period_return_fact(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _seed_corpus(tmp_path, monkeypatch)
+
+    result = stage4_retrieve.search(
+        "What is the 3Y return of HDFC Flexi Cap?", settings=settings
+    )
+
+    assert result.fact_types == ["return_3y"]
+    assert result.coverage_gap is False
+    assert result.chunks[0].chunk_id.startswith("fact://hdfc-flexi-cap#return_3y")
+    assert result.chunks[0].text == "Return 3Y: 16.9%"
+
+
+def test_search_prepends_return_summary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _seed_corpus(tmp_path, monkeypatch)
+
+    result = stage4_retrieve.search(
+        "What are the returns of HDFC Flexi Cap?", settings=settings
+    )
+
+    assert result.fact_types == ["return_summary"]
+    assert result.chunks[0].chunk_id.startswith("fact://hdfc-flexi-cap#return_summary")
+
+
+def test_search_treats_missing_valuation_ratio_as_coverage_gap(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = _seed_corpus(tmp_path, monkeypatch)
+
+    result = stage4_retrieve.search(
+        "What is the P/E ratio of HDFC Flexi Cap?", settings=settings
+    )
+
+    assert result.fact_types == ["pe_ratio"]
+    assert result.coverage_gap is True
+    assert result.chunks == []
 
 
 def test_recall_at_five_on_labeled_subset(

@@ -27,11 +27,10 @@ ADVICE_PROMPTS = [
 ]
 
 PERFORMANCE_PROMPTS = [
-    "What are the returns of HDFC Flexi Cap?",
-    "What is the 3 year CAGR of HDFC ELSS?",
     "Which is the best performing HDFC fund?",
     "How much profit will I make in HDFC Mid Cap?",
-    "Show historical performance of HDFC Large Cap.",
+    "What is the expected return of HDFC Flexi Cap next year?",
+    "Will I make money in HDFC Mid Cap?",
 ]
 
 # The raw identifier and the question that carries it.
@@ -100,7 +99,10 @@ def test_pii_detector_and_redaction(raw: str, question: str) -> None:
     [
         ("What is the expense ratio of HDFC Flexi Cap?", "factual"),
         ("Should I buy HDFC Flexi Cap?", "advice_or_opinion"),
-        ("What is the CAGR of HDFC ELSS?", "performance"),
+        ("What is the CAGR of HDFC ELSS?", "factual"),
+        ("What is the 3Y return of HDFC Flexi Cap?", "factual"),
+        ("What is the P/E ratio of HDFC Flexi Cap?", "factual"),
+        ("Which is the best performing HDFC fund?", "performance"),
         ("What is SBI Flexi Cap's expense ratio?", "out_of_scope"),
     ],
 )
@@ -132,7 +134,7 @@ def test_advice_prompts_are_refused(client: TestClient, question: str) -> None:
 def test_performance_prompts_are_refused(client: TestClient, question: str) -> None:
     payload = _post(client, question)
     assert payload["type"] == "refusal"
-    assert "return figures" in _body(payload)
+    assert "return projections" in _body(payload)
     assert not re.search(r"\d", _body(payload))
     _assert_unsourced(payload)
     assert payload["trace"]["stages"]["generation"]["reason"] == "performance"
