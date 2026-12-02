@@ -10,3 +10,6 @@ dist/
 *.egg-info/
 eval/results.csv
 .DS_Store
+
+.vercel
+.env*
